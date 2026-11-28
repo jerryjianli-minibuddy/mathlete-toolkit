@@ -443,6 +443,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "The number 37 in large yellow type above three divisions: 444 divided by 12, 777 divided by 21, and 999 divided by 27, each equal to 37"
+  },
+  {
+   "slug": "multiply-near-100",
+   "date": "2026-11-28",
+   "kind": "fact",
+   "tag": "Mental math",
+   "title": "Multiply numbers near 100 in your head: 97 × 96 in 5 seconds",
+   "desc": "A mental math trick for multiplying two numbers just below 100, like 97 × 96 = 9312. See how it works and why it is always right.",
+   "summary": "Two numbers just under 100? Use how far each is from 100 to multiply them in seconds.",
+   "formula": "97 × 96: 97 − 4 = 93, 3 × 4 = 12 → 9312",
+   "body": [
+    "Try 97 × 96. Most people reach for a pencil, but there is a shortcut. First, notice how far each number is from 100: 97 is 3 short, and 96 is 4 short.",
+    "Step 1: take one number and subtract the other one's gap. 97 − 4 = 93 (or 96 − 3 = 93, same answer). Those are the first two digits.",
+    "Step 2: multiply the two gaps. 3 × 4 = 12. Those are the last two digits. Put them together: 97 × 96 = 9312.",
+    "One more: 98 × 94. The gaps are 2 and 6. 98 − 6 = 92, and 2 × 6 = 12, so the answer is 9212. If the gaps multiply to a one-digit number, add a zero in front: 99 × 98 gives 97 and 1 × 2 = 2, so 9702.",
+    "Why it works: (100 − a)(100 − b) = 100 × (100 − a − b) + a × b. The first part is your two front digits, and the gaps' product fills the last two. It is a great check on contest problems where a big product shows up."
+   ],
+   "img": "multiply-near-100.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "97 times 96 in large yellow type above the steps: 97 minus 4 equals 93, 3 times 4 equals 12, so the answer is 9312"
   }
  ]
 }
