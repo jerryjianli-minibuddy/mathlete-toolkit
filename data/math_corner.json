@@ -464,6 +464,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "97 times 96 in large yellow type above the steps: 97 minus 4 equals 93, 3 times 4 equals 12, so the answer is 9312"
+  },
+  {
+   "slug": "divisible-by-11-test",
+   "date": "2026-11-29",
+   "kind": "fact",
+   "tag": "Number trick",
+   "title": "Is it divisible by 11? The plus-minus digit test",
+   "desc": "Check whether any number is divisible by 11 without dividing: alternate plus and minus across its digits. If you get 0, 11 or −11, it is.",
+   "summary": "Go across the digits adding and subtracting in turn. If the result is a multiple of 11, so is the number.",
+   "formula": "5214: 5 − 2 + 1 − 4 = 0, so 11 divides it",
+   "body": [
+    "Is 5214 divisible by 11? You don't need long division. Go across the digits, adding and subtracting in turn: 5 − 2 + 1 − 4 = 0. The answer is 0, and 0 is a multiple of 11, so yes: 5214 = 11 × 474.",
+    "Try 2728: 2 − 7 + 2 − 8 = −11. That is a multiple of 11 too, so 2728 works (it is 11 × 248). Negative answers are fine; only whether the result is a multiple of 11 matters.",
+    "Now 1234: 1 − 2 + 3 − 4 = −2. That is not a multiple of 11, so 1234 is not divisible by 11. The test works on huge numbers as well: 918082 gives 9 − 1 + 8 − 0 + 8 − 2 = 22, so it divides evenly.",
+    "Why it works: 10 is one less than 11, so each place value flips between being 1 more and 1 less than a multiple of 11. 10 = 11 − 1, 100 = 99 + 1, 1000 = 1001 − 1, and so on. That leaves exactly the plus-minus sum of the digits.",
+    "This sits beside the digit tests for 3 and 9 (add the digits) and is a favorite on contest problems about divisibility. Show a friend: let them write any number, and tell them right away if 11 goes into it."
+   ],
+   "img": "divisible-by-11-test.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "The number 11 in large yellow type above three checks: 5 minus 2 plus 1 minus 4 equals 0, 2 minus 7 plus 2 minus 8 equals minus 11, and 1 minus 2 plus 3 minus 4 equals minus 2"
   }
  ]
 }
