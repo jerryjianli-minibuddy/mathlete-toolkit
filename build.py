@@ -323,6 +323,7 @@ def nav(root, active=""):
                f'<a class="dd-i" href="{root}key-moves/">Cheat sheet (print it)</a>'
                f'<a class="dd-i" href="{root}study-plan/">4-week contest plan</a>'
                f'<a class="dd-i" href="{root}amc-8-in-10-weeks/">AMC 8 in 10 weeks</a>'
+               f'<a class="dd-i" href="{root}amc-8-winter-break-sprint/">AMC 8 winter break sprint</a>'
                f'<a class="dd-i" href="{root}math-kangaroo-in-12-weeks/">Math Kangaroo in 12 weeks</a>'
                f'<a class="dd-i" href="{root}mathcounts-in-10-weeks/">MATHCOUNTS in 10 weeks</a>'
                f'<p class="dd-h">Grade 5 topics</p>{topics}')
@@ -369,7 +370,7 @@ def foot(root, cta=True):
   <div>
    <h3>Learn</h3>
    <ul><li><a href="{root}lessons/">All lessons</a></li><li><a href="{root}grade-5/">Grade 5</a></li>
-   <li><a href="{root}practice/">Practice by topic</a></li><li><a href="{root}key-moves/">Key moves cheat sheet</a></li><li><a href="{root}study-plan/">4-week contest plan</a></li><li><a href="{root}amc-8-in-10-weeks/">AMC 8 in 10 weeks</a></li><li><a href="{root}math-kangaroo-in-12-weeks/">Math Kangaroo in 12 weeks</a></li><li><a href="{root}mathcounts-in-10-weeks/">MATHCOUNTS in 10 weeks</a></li><li><a href="{root}amc-8-scores/">Good AMC 8 scores</a></li><li><a href="{root}amc-8-cheat-sheet/">AMC 8 cheat sheet</a></li>
+   <li><a href="{root}practice/">Practice by topic</a></li><li><a href="{root}key-moves/">Key moves cheat sheet</a></li><li><a href="{root}study-plan/">4-week contest plan</a></li><li><a href="{root}amc-8-in-10-weeks/">AMC 8 in 10 weeks</a></li><li><a href="{root}amc-8-winter-break-sprint/">AMC 8 winter break sprint</a></li><li><a href="{root}math-kangaroo-in-12-weeks/">Math Kangaroo in 12 weeks</a></li><li><a href="{root}mathcounts-in-10-weeks/">MATHCOUNTS in 10 weeks</a></li><li><a href="{root}amc-8-scores/">Good AMC 8 scores</a></li><li><a href="{root}amc-8-cheat-sheet/">AMC 8 cheat sheet</a></li>
    <li><a href="{root}mock-tests/">Mock tests</a></li><li><a href="{root}free/">Diagnostic test</a></li><li><a href="{root}how-to-register/">How to register</a></li><li><a href="{root}teachers/">For teachers and clubs</a></li><li><a href="{root}math-gifts/">Math gifts</a></li><li><a href="{root}math-corner/">Math Corner</a></li></ul>
   </div>
   <div>
@@ -2327,6 +2328,7 @@ def page_amc8_plan(lessons):
   <p class="eyebrow">AMC 8 &middot; Grades 6 to 8</p>
   <h1>AMC 8 in 10 weeks</h1>
   <p class="lead">One key move a week, about 20 minutes a day. Start 10 weeks before test day.</p>
+  <p class="a8-start"><b>Short on time?</b> Try the <a href="{root}amc-8-winter-break-sprint/">14-day winter break sprint</a>.</p>
   <p class="a8-start"><b>Before Week 1:</b> take the <a href="{free_href(root, "amc8", 7)}">AMC 8-style diagnostic</a> to see where to spend extra time.</p>
   <p class="a8-start"><b>Setting a goal?</b> See <a href="{root}amc-8-scores/">what's a good AMC 8 score</a>.</p>
   <p class="a8-start"><b>Want it on one page?</b> Print the <a href="{root}amc-8-cheat-sheet/">AMC 8 key tools cheat sheet</a>.</p>
@@ -2352,6 +2354,82 @@ def page_amc8_plan(lessons):
           '<link rel="canonical" href="https://keymovemath.com/amc-8-in-10-weeks/">'
           '<script>location.replace("/amc-8-in-10-weeks/" + location.hash)</script>'
           '<meta http-equiv="refresh" content="0; url=/amc-8-in-10-weeks/"><a href="/amc-8-in-10-weeks/">10-week plan</a>')
+
+
+# /amc-8-winter-break-sprint/ (Nov 29, Jian's "Approve" on the growth idea "14-day winter break AMC 8 sprint"): the
+# 10-week plan squeezed into two weeks of winter break. Days 2-11 reuse AMC8_WEEKS; Day 12 is new (answers checked in
+# Python on Nov 29: lcm(12,18)=36 so 8:36, lcm(6,8,10)=120, lcm(2..6)+1=61). No dates.
+SPRINT_DAY12 = ("L3-58", "When two things repeat on their own schedules, they line up again at the least common multiple.", [
+    ("One bus leaves every 12 minutes and another leaves every 18 minutes. Both leave at 8:00. When do they next leave together?", "8:36"),
+    ("Three bells ring every 6, 8 and 10 minutes. They all ring together at noon. How many minutes until they all ring together again?", "120 minutes"),
+    ("What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4, 5 and 6?", "61")])
+
+
+def page_amc8_sprint(lessons):
+    root = "../"
+    by_id = {l["id"]: l for l in lessons}
+    m = SHOP.get("amc8") if SHOP.get("live") else None
+
+    def card(day, inner, title, rule=""):
+        r = f'<p class="a8-rule">{rule}</p>' if rule else ""
+        return f"""<li class="a8-wk" id="day-{day}">
+   <p class="pl-wk">Day {day}</p>
+   <h2>{title}</h2>
+   {r}{inner}
+  </li>"""
+
+    cards = [card(1, f"""<ol class="a8-steps">
+    <li><b>Test:</b> take the <a href="{free_href(root, "amc8", 7)}">AMC 8-style diagnostic</a> in one sitting, timed.</li>
+    <li><b>Mark:</b> circle every problem missed. Those tools get extra attention on their day.</li>
+   </ol>""", "Find the weak spots")]
+    for day, (lid, rule, probs) in enumerate(AMC8_WEEKS + [SPRINT_DAY12], 2):
+        l = by_id[lid]
+        lesson = (f'<a href="{root}lessons/{l["slug"]}/">Watch the lesson</a>' if l["live"]
+                  else f'<a href="{root}lessons/{l["slug"]}/">Lesson</a> <small>(video soon)</small>')
+        ps = "".join(f'<li><span class="a8-lv">{lv}</span> {q}<details><summary>Answer</summary><p>{a}</p></details></li>'
+                     for lv, (q, a) in zip(("Easy", "Medium", "Hard"), probs))
+        cards.append(card(day, f"""<ol class="a8-steps">
+    <li><b>Learn:</b> {lesson}</li>
+    <li><b>Practice:</b> try these three, then open the answers.<ol class="a8-ps">{ps}</ol></li>
+   </ol>""", e(l["tool"]), rule))
+    cards.append(card(13, f"""<ol class="a8-steps">
+    <li><b>Redo:</b> set a 30-minute timer and redo the Hard problem from Days 2 to 12, about 3 minutes each.</li>
+    <li><b>Fix:</b> for any miss, rewatch that day's lesson.</li>
+    <li><b>See it on real problems:</b> watch the past AMC 8 walkthroughs below.</li>
+   </ol>""", "Timed mixed review"))
+    cards.append(card(14, f"""<ol class="a8-steps">
+    <li><b>Review:</b> print the <a href="{root}amc-8-cheat-sheet/">AMC 8 key tools cheat sheet</a> and read the 16 key moves aloud.</li>
+    <li><b>Test-day plan:</b> do the easy problems first, skip and come back, and answer every problem, since wrong answers cost nothing.</li>
+   </ol>""", "Review and test-day plan"))
+    more = (f'<p>Want more timed practice? The <a href="{e(m["pack"])}" rel="noopener">AMC 8-style practice tests</a> come with a QR code next to every question that opens its video solution.</p>'
+            if m else "")
+    body = head(f"AMC 8 Winter Break Sprint: 14 Days, One Key Tool a Day | {NAME}",
+                "A 14-day AMC 8 plan for winter break. One short lesson and three practice problems a day, about 30 minutes, that kids can do on their own.",
+                "amc-8-winter-break-sprint/", root)
+    body += nav(root, "plan")
+    body += f"""<section class="page-head">
+ <div class="wrap">
+  <p class="eyebrow">AMC 8 &middot; Grades 6 to 8</p>
+  <h1>AMC 8 Winter Break Sprint: 14 Days, One Key Tool a Day</h1>
+  <p class="lead">Two weeks of winter break, about 30 minutes a day. Each day is one short video lesson, one rule to remember, and three practice problems (easy, medium, hard). Your child can work through it alone: watch, try, then open the answers.</p>
+  <ol class="a8-how">
+   <li><b>Day 1:</b> take the diagnostic to find the weak spots.</li>
+   <li><b>Days 2 to 12:</b> one key tool a day. Watch the lesson, then try the three problems.</li>
+   <li><b>Days 13 and 14:</b> timed review, then a one-page review and a test-day plan.</li>
+  </ol>
+  <p class="a8-start"><b>More time before the test?</b> Use <a href="{root}amc-8-in-10-weeks/">AMC 8 in 10 weeks</a>.</p>
+ </div>
+</section>
+<section class="sec sec-tight"><div class="wrap">
+ <ol class="a8-plan">
+  {"".join(cards)}
+ </ol>
+ {f'<div class="a8-end">{more}</div>' if more else ""}
+ {past_box()}<p class="test-note">Key Move Math is not affiliated with or endorsed by the MAA.</p>
+</div></section>
+"""
+    body += foot(root)
+    write("amc-8-winter-break-sprint/index.html", body)
 
 
 # /math-kangaroo-in-12-weeks/ (Nov 24, Jian approved the growth idea "Math Kangaroo in 12 weeks"): one key move a week
@@ -3342,7 +3420,7 @@ def main():
     page_lessons(lessons)
     for l in lessons:
         page_lesson(l, lessons)
-    urls = ["", "free/", "lessons/", "key-moves/", "study-plan/", "amc-8-in-10-weeks/", "amc-8-scores/", "amc-8-cheat-sheet/", "math-kangaroo-in-12-weeks/", "mathcounts-in-10-weeks/", "contests/", "teachers/", "math-gifts/", "math-corner/", "grade-5/", "mock-tests/", "about/"]
+    urls = ["", "free/", "lessons/", "key-moves/", "study-plan/", "amc-8-in-10-weeks/", "amc-8-winter-break-sprint/", "amc-8-scores/", "amc-8-cheat-sheet/", "math-kangaroo-in-12-weeks/", "mathcounts-in-10-weeks/", "contests/", "teachers/", "math-gifts/", "math-corner/", "grade-5/", "mock-tests/", "about/"]
     page_group("grade-5", f"Grade 5 Competition Math Lessons | {NAME}", "Grade 5 math",
                "The key moves that come up most on Grade 5 contests, grouped by topic. Each one is a full video lesson.",
                grade_lessons(lessons, 5),
@@ -3390,6 +3468,7 @@ def main():
     page_cheatsheet(lessons)
     page_plan()
     page_amc8_plan(lessons)
+    page_amc8_sprint(lessons)
     page_amc8_scores()
     page_amc8_cheat()
     page_kangaroo_plan(lessons)

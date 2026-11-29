@@ -1024,6 +1024,8 @@ main .cdx :focus-visible { outline-color: var(--navy); }
 
 /* AMC 8 in 10 weeks (Nov 14) */
 .a8-start { margin: 12px 0 0; }
+.a8-how { margin: 14px 0 0; padding-left: 22px; }
+.a8-how li { margin: 4px 0; }
 .a8-start a, .a8-wk a { color: var(--navy2); font-weight: 700; }
 .a8-plan { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
 @media (min-width: 820px) { .a8-plan { grid-template-columns: repeat(2, 1fr); } }
