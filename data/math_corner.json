@@ -506,6 +506,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art reading cubes equals square, with 1 cubed plus 2 cubed equals 9 equals 3 squared, 1 to 3 cubed equals 36 equals 6 squared, and 1 to 4 cubed equals 100 equals 10 squared"
+  },
+  {
+   "slug": "the-1001-trick",
+   "date": "2026-12-01",
+   "kind": "fact",
+   "tag": "Number trick",
+   "title": "The 1001 trick: why 123123 divides evenly by 7, 11 and 13",
+   "desc": "Write any 3-digit number twice, like 123123. It always divides evenly by 7, 11 and 13. The secret is 7 × 11 × 13 = 1001.",
+   "summary": "Write any 3-digit number twice in a row. The 6-digit number always divides evenly by 7, by 11 and by 13.",
+   "formula": "123123 = 123 × 1001 = 123 × 7 × 11 × 13",
+   "body": [
+    "Ask a friend to pick any 3-digit number, say 123, and write it twice to make 123123. Now say, before they touch a calculator: it divides evenly by 7, by 11 and by 13.",
+    "Check it: 123123 ÷ 7 = 17589, 123123 ÷ 11 = 11193, and 123123 ÷ 13 = 9471. No remainders. Try 456456 or 987987 and the same thing happens every time.",
+    "Why it works: writing 123 twice is the same as 123 × 1000 + 123, which is 123 × 1001. And 1001 = 7 × 11 × 13. So any number written this way has 7, 11 and 13 built in.",
+    "Finish the trick: have them divide by 7, then the answer by 11, then that answer by 13. They land right back on the number they first picked. For 123123: 17589 ÷ 11 = 1599, and 1599 ÷ 13 = 123.",
+    "Spotting a hidden factor like 1001 is a key move on contest problems: when a number looks too big, look for the pattern that breaks it into pieces."
+   ],
+   "img": "the-1001-trick.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing 123123 divided by 7 equals 17589, divided by 11 equals 11193, and divided by 13 equals 9471, with the caption 7 times 11 times 13 equals 1001"
   }
  ]
 }
