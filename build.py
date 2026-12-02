@@ -1010,7 +1010,7 @@ def page_home(lessons):
    <a class="freebie" href="study-plan/"><b>4-week contest plan</b><span>15 to 20 minutes a day, with a miss log</span></a>
    <a class="freebie" href="math-kangaroo-in-12-weeks/"><b>Math Kangaroo in 12 weeks</b><span>One key move a week, grades 1 to 6</span></a>
    <a class="freebie" href="mathcounts-in-10-weeks/"><b>MATHCOUNTS in 10 weeks</b><span>One key move a week, grades 6 to 8</span></a>
-   <a class="freebie" href="teachers/"><b>For teachers and clubs</b><span>Run contest practice with a whole class or team</span></a>
+   <a class="freebie" href="teachers/"><b>For teachers and clubs</b><span>Everything is free for teachers</span></a>
   </div>
  </div>
 </section>
@@ -2027,7 +2027,7 @@ def page_free():
   {picker}
   <div class="fres-list">{"".join(free_result(root, t) for t in TEST_SETS if t["diag"] or (t["practice"] and SHOP.get("live")))}</div>
   <script>document.addEventListener("click",function(ev){{var a=ev.target.closest("[data-diag-dl]");if(!a)return;var c=a.closest(".fres");c.querySelector(".fres-after").hidden=false;c.querySelector(".fres-paid").classList.add("fres-hot");}});</script>
-  <p class="teacher-note"><b>Teachers:</b> copy it for your class. <a href="{root}teachers/">See our page for teachers and clubs</a>.</p>
+  <p class="teacher-note"><b>Teachers:</b> everything is free for your class. Email <a href="mailto:{CONTACT}?subject=Free%20materials%20for%20my%20class">{CONTACT}</a> from your school email and we'll send you a code that makes every pack free. <a href="{root}teachers/">More for teachers</a>.</p>
   <p class="test-note test-note-d">Every problem is our own. Not affiliated with any contest.</p>
  </div>
 </section>
@@ -3165,7 +3165,6 @@ def page_teachers():
     Club & Coach License). Diagnostics download straight away, a one-period plan, then the $99 license. Its Buy button
     shows only once shop.json has "club" (the Payhip link), which waits on Jian's yes to list it."""
     root = "../"
-    club = SHOP.get("club") if SHOP.get("live") else None  # Nov 12: listed on Payhip after Jian's "List it on Payhip"
     # Nov 14, Jian: the diagnostic list "look[s] very disorganized". Grouped by contest (contest outranks grade),
     # groups youngest first, grades ascending inside, a grade filter on top, and a small PDF button per row.
     groups = {}
@@ -3188,10 +3187,12 @@ def page_teachers():
              ("Send misses home.", "A QR code beside every problem opens a full video lesson on that move."),
              ("Warm up on the top miss.", "Next meeting, start with the key move most students missed.")]
     plan = "".join(f'<li><b>{e(a)}</b> {e(b)}</li>' for a, b in steps)
-    buy = (f'<a class="btn btn-primary btn-lg" href="{e(club)}" rel="noopener">Get the Club License, $99</a>' if club
-           else f'<p class="tc-soon"><b>Coming soon.</b> Want it when it opens? <a href="mailto:{CONTACT}?subject=Club%20License">Email us</a>.</p>')
+    # Dec 2, Jian: "make it free for all the teachers. I want this to feel like a nonprofit. If teachers email me
+    # from their school email, I will send them coupon for 100% off." The private code is never printed on the site.
+    free_mail = f"mailto:{CONTACT}?subject=Free%20materials%20for%20my%20class"
+    buy = f'<a class="btn btn-primary btn-lg" href="{free_mail}">Email us from your school address</a>'
     body = head(f"For Teachers and Math Clubs: Classroom Contest Tests | {NAME}",
-                "Printable contest math diagnostic tests for your class, with answer keys and a video lesson for every problem, plus a Club License to copy 30 practice tests for your team.",
+                "Everything is free for teachers: printable contest math tests for your class or club, with answer keys and a video lesson for every problem. Email us from your school address.",
                 "teachers/", root)
     body += nav(root, "teachers")
     body += f"""<section class="page-head">
@@ -3201,6 +3202,11 @@ def page_teachers():
  </div>
 </section>
 <section class="sec sec-tight"><div class="wrap tc">
+ <div class="tc-box tc-free" id="free-for-teachers">
+  <h2>Everything is free for teachers</h2>
+  <p>We started Key Move Math to help kids learn to think, and teachers do that work every day. So every test pack and the club license are yours at no cost.</p>
+  <p>Email <a href="{free_mail}">{CONTACT}</a> from your school email address, and we'll reply with a code that makes everything free.</p>
+ </div>
  <div class="tc-box">
   <h2>Start with a diagnostic</h2>
   <p>Free to copy for your whole class. No sign-up. Answer key on the last page.</p>
@@ -3211,7 +3217,7 @@ def page_teachers():
   <ol class="tc-steps">{plan}</ol>
  </div>
  <div class="tc-box tc-club" id="club">
-  <p class="eyebrow">Club &amp; Coach License &middot; $99</p>
+  <p class="eyebrow">Club &amp; Coach License &middot; free for teachers</p>
   <h2>Running a club or team?</h2>
   <p>A whole season of practice, licensed to copy for your group.</p>
   <ul class="ticks">
@@ -3220,8 +3226,7 @@ def page_teachers():
    <li>Coach kit: a 10-week season plan, team score trackers and every answer key in one booklet</li>
   </ul>
   {buy}
-  {FINAL_SALE}
-  <p class="small">Teaching one class? A <a href="{root}mock-tests/">10-test pack</a> covers one classroom.</p>
+  <p class="small">Teaching one class? Any <a href="{root}mock-tests/">10-test pack</a> is free for you too.</p>
  </div>
  <p class="glance-note">Every problem is our own. Not affiliated with any contest. Questions: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </div></section>
