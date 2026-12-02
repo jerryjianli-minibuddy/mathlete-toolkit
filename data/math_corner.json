@@ -527,6 +527,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing 123123 divided by 7 equals 17589, divided by 11 equals 11193, and divided by 13 equals 9471, with the caption 7 times 11 times 13 equals 1001"
+  },
+  {
+   "slug": "eulers-polyhedron-formula",
+   "date": "2026-12-02",
+   "kind": "fact",
+   "tag": "Shape secret",
+   "title": "Corners minus edges plus faces always equals 2",
+   "desc": "Count the corners, edges and faces of a cube, a pyramid or even a soccer ball. Corners − edges + faces is always 2. This is Euler's formula.",
+   "summary": "For any solid shape with flat faces and no holes, corners minus edges plus faces is always 2.",
+   "formula": "V − E + F = 2  (cube: 8 − 12 + 6 = 2)",
+   "body": [
+    "Grab a die or a box. Count its corners (8), its edges (12) and its faces (6). Now work out 8 − 12 + 6. You get 2.",
+    "Try a square pyramid: 5 corners, 8 edges, 5 faces, and 5 − 8 + 5 = 2. A triangular pyramid: 4 − 6 + 4 = 2. A classic soccer ball pattern has 60 corners, 90 edges and 32 faces (12 pentagons and 20 hexagons), and 60 − 90 + 32 = 2 again.",
+    "This is Euler's formula, V − E + F = 2, named after the mathematician Leonhard Euler. It works for every solid with flat faces and no holes through it, no matter how many sides it has.",
+    "Why it holds: if you add one new edge that splits a face in two, you get one more edge and one more face, so the total stays the same. Adding a corner in the middle of an edge adds one corner and one edge, so again nothing changes.",
+    "Contest tip: when a problem asks how many edges a shape has and counting them is messy, count the corners and faces instead and let V − E + F = 2 hand you the edges."
+   ],
+   "img": "eulers-polyhedron-formula.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing V minus E plus F equals 2, with a cube 8 minus 12 plus 6, a square pyramid 5 minus 8 plus 5, and a soccer ball 60 minus 90 plus 32, each equal to 2"
   }
  ]
 }
