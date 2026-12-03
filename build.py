@@ -2831,7 +2831,7 @@ def page_amc8_cheat():
 
 # /contests/ parents' guide (Nov 12, Jian: "more informative, like what the contests are for, difficulty, path to
 # college, why we take those"). Facts checked Nov 12, 2026 on each contest's own site: maa.org (AMC page and
-# maa-invitational-competitions), mathcounts.org (competition series, critical dates), mathkangaroo.org (logistics,
+# maa-invitational-competitions; Dec 3 2026: 2027 AIME at Pearson centers Feb 5-6, cutoffs 100 / 85, read on maa.org), mathcounts.org (competition series, critical dates), mathkangaroo.org (logistics,
 # FAQ, about), noetic-learning.com/mathcontest (home, FAQ, procedures), moems.org (home, about, contests).
 # Difficulty is our own 1 to 5 view and the page says so.
 GUIDE = [
@@ -2888,7 +2888,7 @@ GUIDE = [
                ("When", "Every November, on an A date and a B date. A student can take both."),
                ("How to enter", "Through a school or host site, like the AMC 8."),
                ("Why take it", "The MAA calls it the first step toward the US team for the International Math Olympiad."),
-               ("Where it leads", "At least the top 2.5% are invited to the AIME.")]),
+               ("Where it leads", "A score of 100 or more (out of 150) qualifies for the AIME.")]),
     dict(k="amc12", name="AMC 12", grades="Grade 12 and below", ours="Lessons coming soon", diff=5,
          dl="The hardest here",
          what="Everything on the AMC 10, plus trig, logarithms and complex numbers.",
@@ -2897,7 +2897,7 @@ GUIDE = [
                ("When", "Every November, on the same dates as the AMC 10."),
                ("How to enter", "Through a school or host site."),
                ("Why take it", "The main road to the AIME and the USAMO for juniors and seniors."),
-               ("Where it leads", "At least the top 5% are invited to the AIME.")]),
+               ("Where it leads", "A score of 85 or more (out of 150) qualifies for the AIME.")]),
 ]
 GUIDE_GRADES = [
     ("Grades 1 to 3", ["kangaroo", "noetic"], "Noetic starts in grade 2."),
@@ -3112,8 +3112,8 @@ def page_compare():
   </article>""" for g in GUIDE)
     amc = [("AMC 8", "Grade 8 and below. Practice for what comes next."),
            ("AMC 10 or AMC 12", "Every November."),
-           ("AIME", "Top 2.5% on the AMC 10 or top 5% on the AMC 12. 15 questions in 3 hours, answers 0 to 999."),
-           ("USAJMO or USAMO", "Picked by AMC and AIME scores together. Six proof problems over two days."),
+           ("AIME", "100 or more on the AMC 10, or 85 or more on the AMC 12, qualifies. February 5 and 6, 2027, on a computer at a Pearson test center. 15 questions in two 90-minute parts, answers 0 to 999. Ages 13 and up, $85 fee, with help for families who need it."),
+           ("USAJMO or USAMO", "Picked mainly by AIME score; AMC scores no longer count. Six proof problems over two days, at official test sites."),
            ("Summer program and US team", "Top scorers are invited to a summer program, where selection tests pick the US team for the International Math Olympiad.")]
     mc = [("School", "Up to 14 students per school."), ("Chapter", "February."), ("State", "March."),
           ("National", "Top 4 per state. May 9 to 10, 2027, in Washington, DC.")]
