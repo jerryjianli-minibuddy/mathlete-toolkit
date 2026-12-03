@@ -548,6 +548,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing V minus E plus F equals 2, with a cube 8 minus 12 plus 6, a square pyramid 5 minus 8 plus 5, and a soccer ball 60 minus 90 plus 32, each equal to 2"
+  },
+  {
+   "slug": "picks-theorem",
+   "date": "2026-12-03",
+   "kind": "fact",
+   "tag": "Shape secret",
+   "title": "Find any dot-grid shape's area by counting dots",
+   "desc": "Pick's theorem finds the area of any shape drawn on dot paper: dots inside, plus half the dots on the edge, minus 1. Try it on a triangle in seconds.",
+   "summary": "For a shape drawn with straight sides on dot paper, area = dots inside + half the dots on the edge − 1.",
+   "formula": "Area = I + B/2 − 1",
+   "body": [
+    "Draw a shape on dot paper with straight sides, where every corner sits on a dot. Count the dots strictly inside it (call that I) and the dots that touch its edge, corners included (call that B). Then the area is I + B/2 − 1.",
+    "Try the triangle with corners at (0, 0), (4, 0) and (0, 3). Along the bottom there are 5 dots, up the left side 4, and the slanted side touches only its two end dots. That makes 8 edge dots without double counting the corners. Inside there are 3 dots. So the area is 3 + 8/2 − 1 = 6.",
+    "Check it the usual way: base 4, height 3, so 4 × 3 ÷ 2 = 6. It matches.",
+    "This is Pick's theorem, found by the Austrian mathematician Georg Pick in 1899. The magic is that it works for any such shape, even a twisty one with ten sides, as long as it has no holes.",
+    "Contest tip: when a problem shows a strange shape on a grid, counting dots is often faster than cutting the shape into rectangles and triangles."
+   ],
+   "img": "picks-theorem.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing a triangle on dot paper with 3 green dots inside and 8 yellow dots on its edge, and the formula Area equals I plus B over 2 minus 1, giving 3 plus 4 minus 1 equals 6"
   }
  ]
 }
