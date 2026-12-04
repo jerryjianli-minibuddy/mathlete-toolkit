@@ -612,6 +612,14 @@ COUNTDOWN = [
 _MC_PATH = os.path.join(ROOT, "data/math_corner.json")
 MC = sorted(json.load(open(_MC_PATH))["posts"] if os.path.exists(_MC_PATH) else [],
             key=lambda n: (n["date"], n["kind"] == "news"), reverse=True)
+# Dec 4 2026, Jian "Rename facts only": fact posts carry the YouTube math-facts playlist name; news keeps its tags.
+FACTS_NAME = "Wait, That's True?"
+
+
+def mc_tag(n):
+    return FACTS_NAME if n.get("kind") == "fact" else n["tag"]
+
+
 LIVE_SLUGS = {}  # set in main(): live lesson slug -> tool name, for Math Corner "related lesson" links
 
 
@@ -641,7 +649,7 @@ def mc_card(n, root, cls="nw-card"):
     href = f'{root}math-corner/{n["slug"]}/'
     foot_ = f'<p class="nw-links"><a href="{href}" aria-hidden="true" tabindex="-1">See why it works &rarr;</a></p>'
     src, w, h, alt = mc_pic(n, card=True)
-    tag = f'<span class="nw-tag nw-{e(n["tag"].lower())}">{e(n["tag"])}</span>'
+    tag = f'<span class="nw-tag nw-{e("fact" if n.get("kind") == "fact" else n["tag"].lower())}">{e(mc_tag(n))}</span>'
     src_name = f'<span class="nw-src">{e(n["source"])}</span>' if n["kind"] == "news" else ""
     if n["kind"] == "news":
         foot_ = (f'<p class="nw-links"><a class="nw-out" href="{e(n["url"])}" rel="noopener" target="_blank">'
@@ -700,10 +708,10 @@ def page_math_corner():
     body += f"""<section class="page-head"><div class="wrap">
   <h1>Math Corner</h1>
   <p class="lead">Math news and facts you can show off to your friends, in plain words for kids and parents.</p>
-  <p class="cg-jump"><a href="#facts-h">Cool math facts</a><a href="#news-h">Math news</a></p>
+  <p class="cg-jump"><a href="#facts-h">{FACTS_NAME}</a><a href="#news-h">Math news</a></p>
 </div></section>
 <section class="sec sec-tight"><div class="wrap nw-page">
- <h2 id="facts-h">Cool math facts</h2>
+ <h2 id="facts-h">{FACTS_NAME}</h2>
  <ul class="nw-all">{facts}</ul>
  <h2 id="news-h" class="nw-h2">Math news</h2>
  {news}
@@ -756,7 +764,7 @@ def page_mc_post(n):
                    for m in [m for m in MC if m["slug"] != n["slug"]][:4])
     body += f"""<article class="sec sec-tight"><div class="wrap mc-post">
  <p class="mc-crumb"><a href="{root}math-corner/">Math Corner</a></p>
- <p class="nw-meta"><span class="nw-tag nw-{e(n["tag"].lower())}">{e(n["tag"])}</span><time datetime="{n["date"]}">{mc_date(n["date"])}</time></p>
+ <p class="nw-meta"><span class="nw-tag nw-{e("fact" if n.get("kind") == "fact" else n["tag"].lower())}">{e(mc_tag(n))}</span><time datetime="{n["date"]}">{mc_date(n["date"])}</time></p>
  <h1>{e(n["title"])}</h1>
  <p class="lead">{e(n["summary"])}</p>
  {fig}{formula}{paras}{src}{rel}
