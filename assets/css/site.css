@@ -1168,3 +1168,11 @@ main .cdx :focus-visible { outline-color: var(--navy); }
 .btn-sm { padding: 8px 14px; font-size: .92rem; }
 /* Nov 27: pack box under topic practice problems */
 .tp-pack{margin:24px 0;border-radius:16px;padding:20px}
+/* Quick answers (Dec 4 2026): short dated Q&A near the top of contest, grade and registration pages. */
+.qa-quick { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy, #0E1A32); border-radius: 16px; padding: 18px 20px; margin: 0 0 22px; }
+.qa-quick h2 { font-size: 1.15rem; margin: 0 0 10px; }
+.qa-quick dl { margin: 0; display: grid; gap: 12px; }
+.qa-quick dt { font-weight: 800; font-size: .98rem; }
+.qa-quick dd { margin: 2px 0 0; font-size: .95rem; }
+.lesson-more { margin: 14px 0 0; font-size: .88rem; line-height: 1.6; color: var(--muted); }
+.lesson-more b { color: inherit; }

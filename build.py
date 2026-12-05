@@ -1155,6 +1155,26 @@ def page_lessons(lessons):
     write("lessons/index.html", body)
 
 
+# Dec 4 2026 (search plan, item 2): every lesson links the contest pages parents search for, so they gain links.
+CONTEST_MORE = {
+    "amc8": [("amc-8-scores/", "Good AMC 8 scores"), ("amc-8-cheat-sheet/", "AMC 8 cheat sheet")],
+    "kangaroo": [("math-kangaroo-in-12-weeks/", "Math Kangaroo in 12 weeks")],
+    "mathcounts": [("mathcounts-in-10-weeks/", "MATHCOUNTS in 10 weeks")],
+}
+
+
+def contest_more(l, root):
+    links = []
+    for k in l["contests"]:
+        h = reg_href(root, k)
+        if h:
+            links.append(f'<a href="{h}">How to register for {e(CONTESTS[k]["name"])}</a>')
+        links += [f'<a href="{root}{u}">{e(t)}</a>' for u, t in CONTEST_MORE.get(k, [])]
+    if not links:
+        return ""
+    return f'<p class="lesson-more"><b>Contest day coming?</b> {" &middot; ".join(links)} &middot; <a href="{root}contests/">All contest dates</a></p>'
+
+
 def page_lesson(l, lessons):
     root = "../../"
     i = lessons.index(l)
@@ -1225,6 +1245,7 @@ def page_lesson(l, lessons):
      <div class="fact f-tool"><dt>The tool</dt><dd>{e(l['rule'])}</dd></div>
     </dl>
     {also}
+    {contest_more(l, root)}
    </aside>
   </div>
   <aside class="test-box">
@@ -1509,7 +1530,7 @@ def glance(k):
             f'<dl>{dl}</dl><p class="glance-note">Formats can change. Check the contest\'s own site before test day.</p></section>')
 
 
-def page_group(slug, title, h1, lead, lessons, desc, soon=False, active=None, badge=None, picker="", tests=True, extra="", pl=""):
+def page_group(slug, title, h1, lead, lessons, desc, soon=False, active=None, badge=None, picker="", tests=True, extra="", pl="", ld=""):
     root = "../"
     n_live = sum(l["live"] for l in lessons)
     top = (f'<div class="sk-top"><p class="sk-count"><b>{len(lessons)}</b> key moves in {len(topic_groups(lessons))} topics'
@@ -1520,7 +1541,7 @@ def page_group(slug, title, h1, lead, lessons, desc, soon=False, active=None, ba
            + f'<a class="btn btn-ghost-d" href="{root}lessons/">Watch as videos</a></div></div>'
            f'<nav class="sk-jump" aria-label="Topics">' + "".join(
                f'<a href="#topic-{L.lower()}"><b>{L}</b> {e(n)}</a>' for L, n, _ in topic_groups(lessons)) + '</nav>')
-    body = head(title, desc, f"{slug}/", root)
+    body = head(title, desc, f"{slug}/", root, extra=ld)
     body += nav(root, active or slug)
     if lessons:
         inner = top + skill_list(lessons, root)
@@ -2759,9 +2780,19 @@ def page_amc8_scores():
              ("Top 1%", f"Distinction has needed {lo_d} to {hi_d}. The line has gone up the last few years.")]
     gl = "".join(f"<li><b>{a}:</b> {b}</li>" for a, b in goals)
     pack = (f'<li><a href="{e(m["pack"])}" rel="noopener"><b>AMC 8-style Countdown Pack</b><span>10 practice tests with worked keys, {PACK_PRICE}</span></a></li>' if m else "")
-    body = head(f"What's a Good AMC 8 Score? Award Cutoffs by Year | {NAME}",
-                "What counts as a good AMC 8 score: Honor Roll and Distinction cutoffs from recent years, the national average, and score goals by grade.",
-                "amc-8-scores/", root)
+    yr, d, h, a = AMC8_SCORES[-1]
+    qh, ql = quick_answers([
+        ("What is a good AMC 8 score?", f"Above the national average is a solid first try: it was {a:.1f} out of 25 in {yr}. "
+                                        f"The Honor Roll (top 5%) needed {h} and Distinction (top 1%) needed {d}."),
+        ("What are the AMC 8 awards?", "Distinction for the top 1%, Honor Roll for the top 5%, and the Achievement Roll "
+                                       "for students in grade 6 or below who score 15 or more."),
+        ("What score is AMC 8 Distinction?", "; ".join(f"{y}: {dd}" for y, dd, hh, aa in reversed(AMC8_SCORES)) + " (out of 25)."),
+        ("What score is AMC 8 Honor Roll?", "; ".join(f"{y}: {hh}" for y, dd, hh, aa in reversed(AMC8_SCORES)) + " (out of 25)."),
+        ("When is the next AMC 8?", "January 21 to 27, 2027. The school or host site picks the day."),
+    ], f"Award lines are MAA results as compiled by Ivy League Education Center and Think Academy. Test window from maa.org, checked {REG_CHECKED}. {NAME} is not affiliated with the MAA.")
+    body = head(f"AMC 8 Awards and Cutoffs by Year: What's a Good AMC 8 Score? | {NAME}",
+                f"AMC 8 award cutoffs by year: in {yr} the Honor Roll needed {h} and Distinction {d} out of 25, and the average was {a:.1f}. Score goals by grade.",
+                "amc-8-scores/", root, extra=ql)
     body += nav(root, "plan")
     body += f"""<section class="page-head">
  <div class="wrap">
@@ -2771,6 +2802,7 @@ def page_amc8_scores():
  </div>
 </section>
 <section class="sec sec-tight"><div class="wrap sc">
+ {qh}
  <div class="tc-box">
   <h2>Award lines by year</h2>
   {amc8_chart()}
@@ -3006,6 +3038,84 @@ REGISTER = [
 ]
 
 
+# Quick answers (Dec 4 2026, Jian's "Start all four" on the search and AI-answer plan). A short, visible Q&A near the
+# top of contest, grade and registration pages, plus FAQPage markup, so search engines and AI assistants can quote a
+# dated, sourced answer. Every answer is built from GUIDE, REGISTER and AMC8_SCORES, so the facts stay in one place.
+def quick_answers(items, note, title="Quick answers"):
+    """items: [(question, answer)]. Returns (html, FAQPage JSON-LD script)."""
+    if not items:
+        return "", ""
+    dl = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>" for q, a in items)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return (f'<section class="qa-quick" aria-label="{e(title)}"><h2>{e(title)}</h2><dl>{dl}</dl>'
+            f'<p class="glance-note">{e(note)}</p></section>',
+            f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+
+
+def _row(rows, label):
+    return next((b for a, b in rows if a == label), "")
+
+
+def contest_qa(k):
+    """The quick answers for one contest: when, who, how to enter, cost, the test, and (AMC 8) good scores."""
+    g = next((g for g in GUIDE if g["k"] == k), None)
+    r = next((r for r in REGISTER if r["k"] == k), None)
+    if not g:
+        return [], ""
+    name = g["name"]
+    the = "the " if k in ("noetic", "amc8", "amc10", "amc12") else ""
+    out = [(f"When is the next {name}?", _row(g["rows"], "When")),
+           (f"Who can take {the}{name}?", f'{g["grades"]}.' + (f' {r["who"][1][0]}: {r["who"][1][1]}' if r and len(r["who"]) > 1 and r["who"][1][0] in ("Age",) else ""))]
+    if r:
+        out.append((f"How do I register my child for {the}{name}?", f'{r["lead"]} {r["steps"][0]}'))
+        out.append((f"How much does {the}{name} cost?", " ".join(f"{a}: {b}" for a, b in r["fees"][:2])))
+    else:
+        out.append((f"How do I register for {name}?", _row(g["rows"], "How to enter")))
+    out.append((f"What is on the {name} test?", _row(g["rows"], "Test day")))
+    if k == "amc8":
+        yr, d, h, a = AMC8_SCORES[-1]
+        out.append(("What is a good AMC 8 score?",
+                    f"In {yr}, the Honor Roll (top 5%) needed {h} out of 25 and Distinction (top 1%) needed {d}. "
+                    f"The national average was {a:.1f}. Students in grade 6 or below who score 15 or more earn the Achievement Roll."))
+    out.append((f"Where does {the}{name} lead?", _row(g["rows"], "Where it leads")))
+    site = r["site"] if r else "maa.org"
+    when = REG_CHECKED if r else "November 2026"
+    org = r["org"] if r else CONTESTS[k].get("org", "the contest organizer")
+    note = f"From {site}, checked {when}. Dates and fees can change, so confirm there. {NAME} is not affiliated with {org}."
+    return [(q, a) for q, a in out if a], note
+
+
+def grade_contests(g):
+    g = int(g)
+    if g <= 3:
+        ks = ["kangaroo"] + (["noetic"] if g >= 2 else [])
+    elif g <= 5:
+        ks = ["kangaroo", "noetic", "olympiad"]
+    elif g == 6:
+        ks = ["kangaroo", "noetic", "olympiad", "mathcounts", "amc8"]
+    elif g <= 8:
+        ks = ["mathcounts", "amc8", "olympiad", "kangaroo", "noetic"]
+    else:
+        ks = (["amc10"] if g <= 10 else []) + ["amc12", "kangaroo"]
+    return ks
+
+
+def grade_qa(g):
+    by = {x["k"]: x for x in GUIDE}
+    ks = [k for k in grade_contests(g) if k in by]
+    names = [by[k]["name"] for k in ks]
+    lst = ", ".join(names[:-1]) + (" and " if len(names) > 1 else "") + names[-1]
+    when = ". ".join(f'{by[k]["name"]}: {_row(by[k]["rows"], "When").rstrip(".")}' for k in ks) + "."
+    items = [(f"Which math contests can a grade {g} student take?", f"{lst}."),
+             (f"When are the grade {g} math contests?", when),
+             ("How can my child practice for a math contest at home?",
+              "Start with the diagnostic test for your child's contest and grade. A QR code beside every question opens "
+              "the video lesson for it, so your child can check a miss and learn the key move on their own.")]
+    note = f"Contest dates from each contest's own site, checked {REG_CHECKED}. {NAME} is not affiliated with any contest."
+    return items, note
+
+
 def reg_href(root, k):
     r = next((r for r in REGISTER if r["k"] == k), None)
     return f"{root}how-to-register/{r['slug']}/" if r else ""
@@ -3049,9 +3159,13 @@ def page_register():
                 if r["k"] == "kangaroo" else
                 f'<li><b>MATHCOUNTS in 10 weeks</b><span><a href="{root}mathcounts-in-10-weeks/">One key move a week, grades 6 to 8</a></span></li>'
                 if r["k"] == "mathcounts" else "")
-        body = head(f"How to Register for {r['name']}: Who Can Enter, Dates and Fees | {NAME}",
-                    f"How to register for {r['name']}: who can enter, how to find a test site, key dates and fees, from {r['site']}.",
-                    f"how-to-register/{r['slug']}/", root)
+        cq = contest_qa(r["k"])
+        qa_items = [(q, a) for q, a in cq[0] if not q.startswith("Where does")]
+        qh, ql = quick_answers(qa_items, cq[1])
+        season = "2026-27" if r["k"] in ("noetic", "olympiad") else "2027"
+        body = head(f"{r['name']} Registration {season}: How to Register, Dates and Fees | {NAME}",
+                    f"How to register for {r['name']} {season}: who can enter, key dates, fees ({r['fees'][0][0]}: {r['fees'][0][1].rstrip('.')}) and how to find a test site, from {r['site']}.",
+                    f"how-to-register/{r['slug']}/", root, extra=ql)
         body += nav(root, "contests")
         body += f"""<section class="page-head">
  <div class="wrap">
@@ -3061,6 +3175,7 @@ def page_register():
  </div>
 </section>
 <section class="sec sec-tight"><div class="wrap rg">
+ {qh}
  <div class="rg-card"><h2>Who can enter</h2><dl class="cg-dl">{dl(r['who'])}</dl><p class="rg-test"><b>Test day:</b> {e(r['test'])}</p></div>
  <div class="rg-card"><h2>How to enter</h2><ol class="rg-steps">{steps}</ol>{note}</div>
  <div class="rg-card"><h2>Key dates</h2><dl class="cg-dl">{dl(r['dates'])}</dl></div>
@@ -3126,9 +3241,16 @@ def page_compare():
     mc = [("School", "Up to 14 students per school."), ("Chapter", "February."), ("State", "March."),
           ("National", "Top 4 per state. May 9 to 10, 2027, in Washington, DC.")]
     ladder = lambda xs: "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in xs)
-    body = head(f"A Parents' Guide to Math Contests: Kangaroo, Noetic, MOEMS, MATHCOUNTS, AMC | {NAME}",
-                "What each math contest is for, who runs it, how hard it is, how to enter and where it leads, from Math Kangaroo and Noetic to MATHCOUNTS, the AMC and the AIME.",
-                "contests/", root)
+    qh, ql = quick_answers([
+        ("When are the 2026-27 math contests?", ". ".join(f'{g["name"]}: {_row(g["rows"], "When").rstrip(".")}' for g in GUIDE) + "."),
+        ("Which math contest should my child start with?",
+         "Math Kangaroo is a friendly first contest from grade 1. Noetic starts in grade 2 and MOEMS in grade 4. "
+         "MATHCOUNTS and the AMC 8 are the main middle school contests."),
+        ("What score qualifies for the AIME?", "100 or more out of 150 on the AMC 10, or 85 or more on the AMC 12. The 2027 AIME is February 5 and 6, 2027."),
+    ], f"From each contest's own site, checked November 12 to December 3, 2026. {NAME} is not affiliated with any contest.")
+    body = head(f"Math Contests for Kids 2026-27: Dates, Grades and How to Enter | {NAME}",
+                "A parents' guide to math contests: Math Kangaroo, Noetic, MOEMS, MATHCOUNTS, AMC 8, AMC 10 and AMC 12. 2026-27 dates, which grades can enter, how hard each is and where it leads.",
+                "contests/", root, extra=ql)
     body += nav(root, "contests")
     body += f"""<section class="page-head">
  <div class="wrap">
@@ -3138,6 +3260,7 @@ def page_compare():
  </div>
 </section>
 <section class="sec sec-tight"><div class="wrap cg">
+ {qh}
  <div class="cg-why">
   <h2>Why kids take contests</h2>
   <ul class="ticks">
@@ -3434,20 +3557,22 @@ def main():
     for l in lessons:
         page_lesson(l, lessons)
     urls = ["", "free/", "lessons/", "key-moves/", "study-plan/", "amc-8-in-10-weeks/", "amc-8-winter-break-sprint/", "amc-8-scores/", "amc-8-cheat-sheet/", "math-kangaroo-in-12-weeks/", "mathcounts-in-10-weeks/", "contests/", "teachers/", "math-gifts/", "math-corner/", "grade-5/", "mock-tests/", "about/"]
-    page_group("grade-5", f"Grade 5 Competition Math Lessons | {NAME}", "Grade 5 math",
+    qh5, ql5 = quick_answers(*grade_qa(5))
+    page_group("grade-5", f"Grade 5 Math Competition Practice: Contests, Tests and Lessons | {NAME}", "Grade 5 math",
                "The key moves that come up most on Grade 5 contests, grouped by topic. Each one is a full video lesson.",
                grade_lessons(lessons, 5),
-               "Free Grade 5 competition math lessons: one tool per video, from shaded area to round-trip speed.",
-               badge="5", picker=contest_picker(lessons, 5, "../"), pl=playlist_links(5))
+               "Which math contests a grade 5 student can take and when, plus video lessons on the key moves, from shaded area to round-trip speed.",
+               badge="5", picker=contest_picker(lessons, 5, "../"), pl=playlist_links(5), extra=qh5, ld=ql5)
     for g, live in GRADES:
         if live and g != "5":
             gt = [t for t in TEST_SETS if int(g) in t["grades"] and test_live(t)]
-            page_group(f"grade-{g}", f"Grade {g} Competition Math: Free Tests and Lessons | {NAME}", f"Grade {g} math",
+            qh, ql = quick_answers(*grade_qa(g))
+            page_group(f"grade-{g}", f"Grade {g} Math Competition Practice: Contests, Tests and Lessons | {NAME}", f"Grade {g} math",
                        f"The key moves that come up most on Grade {g} contests, grouped by topic. Pick a contest for its tests.",
                        grade_lessons(lessons, g),
-                       f"Free Grade {g} competition math diagnostic tests, by contest.",
+                       f"Which math contests a grade {g} student can take and when, a diagnostic test for each, and video lessons on the key moves.",
                        badge=g, picker=contest_picker(lessons, g, "../"), tests=False,
-                       extra="".join(test_blocks("../", gt, g)), pl=playlist_links(g))
+                       extra=qh + "".join(test_blocks("../", gt, g)), pl=playlist_links(g), ld=ql)
             urls.append(f"grade-{g}/")
     for g, _ in GRADES:
         for k in CONTESTS:
@@ -3460,13 +3585,17 @@ def main():
                 if sub else f"{C['blurb']} Independent practice, not affiliated with {C.get('org', 'the ' + C['name'] + ' organizers')}.")
         plan10 = ('<p class="a8-link"><a href="../amc-8-in-10-weeks/"><b>AMC 8 in 10 weeks</b>'
                   '<span>One key move a week, with practice and a matching test</span></a></p>') if k == "amc8" else ""
-        page_group(C["slug"], f"{C['name']} Prep: Free Video Lessons | {NAME}", f"{C['name']} prep", lead, sub,
-                   f"Free {C['name']} prep videos: the problem-solving tools that come up most, taught one at a time.",
+        cq = contest_qa(k)
+        qh, ql = quick_answers(*cq) if cq[0] else ("", "")
+        has_tests = any(test_live(t) for t in TEST_SETS if t["contest"] == k)
+        page_group(C["slug"], f"{C['name']} Prep: {'Practice Tests and ' if has_tests else ''}Video Lessons | {NAME}", f"{C['name']} prep", lead, sub,
+                   f"{C['name']} prep: {'practice tests with worked answers and ' if has_tests else ''}video lessons on the problem-solving tools that come up most, plus dates, who can enter and how to register.",
+                   ld=ql,
                    picker=grade_picker(lessons, k, "../"),
                    tests=k,  # each contest page links only its own tests
                    pl=playlist_links(contest=k),
                    # Nov 13: a contest with practice tests on sale shows its test box above the lessons too.
-                   extra=reg_link("../", k) + ("" if sub and not any(t["practice"] for t in TEST_SETS if t["contest"] == k)
+                   extra=qh + reg_link("../", k) + ("" if sub and not any(t["practice"] for t in TEST_SETS if t["contest"] == k)
                    else plan10 + "".join(test_blocks("../", [t for t in TEST_SETS if t["contest"] == k]))))
         if sub:
             urls.append(C["slug"] + "/")
