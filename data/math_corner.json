@@ -590,6 +590,28 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing a hexagon with all 9 of its diagonals drawn in yellow, next to the formula diagonals equals n times n minus 3 over 2, with examples for a hexagon, a decagon and a 100-sided polygon"
+  },
+  {
+   "slug": "polygon-angle-sum",
+   "date": "2026-12-06",
+   "kind": "fact",
+   "tag": "Shape secret",
+   "title": "Add up the angles of any polygon: the (n − 2) × 180° rule",
+   "desc": "The inside angles of any polygon add up to (n − 2) × 180°, where n is the number of sides. Cut it into triangles from one corner to see why. A pentagon's angles total 540°.",
+   "summary": "The inside angles of a polygon with n sides add up to (n − 2) × 180°.",
+   "formula": "Angle sum = (n − 2) × 180°",
+   "body": [
+    "Every triangle's angles add up to 180°. Here's the surprise: you can find the angle total of any polygon, however many sides it has, from that one fact. For a polygon with n sides, the inside angles add up to (n − 2) × 180°.",
+    "Here's why. Pick one corner and draw lines from it to every other corner it isn't already joined to. The polygon splits into triangles, and there are always n − 2 of them. Each triangle adds 180°, and together their angles fill exactly the polygon's corners.",
+    "Try it: a square has 4 sides, so 2 × 180° = 360°. A pentagon has 3 × 180° = 540°. A hexagon has 4 × 180° = 720°, so each angle of a regular hexagon is 720° ÷ 6 = 120°.",
+    "Quick check with a triangle: (3 − 2) × 180° = 180°. The rule agrees with what we started from.",
+    "Contest tip: the outside angles of any polygon, one at each corner, always add up to 360°. For a regular polygon, divide 360° by the number of sides to get each outside angle, then subtract from 180° to get each inside angle. That's often the fastest way in."
+   ],
+   "lesson": "chase-the-angles",
+   "img": "polygon-angle-sum.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing a pentagon cut into 3 triangles from one corner, next to the rule angle sum equals n minus 2 times 180 degrees, with totals for a square, a pentagon and a hexagon"
   }
  ]
 }
