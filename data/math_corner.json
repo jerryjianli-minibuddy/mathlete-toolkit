@@ -612,6 +612,28 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing a pentagon cut into 3 triangles from one corner, next to the rule angle sum equals n minus 2 times 180 degrees, with totals for a square, a pentagon and a hexagon"
+  },
+  {
+   "slug": "make-a-right-triangle",
+   "date": "2026-12-07",
+   "kind": "fact",
+   "tag": "Shape secret",
+   "title": "Make a perfect right triangle from any two numbers",
+   "desc": "Pick two whole numbers m and n with m bigger. Then m² − n², 2mn and m² + n² are always the sides of a right triangle. Try 2 and 1 to get 3, 4, 5.",
+   "summary": "Pick any two numbers m > n: m² − n², 2mn and m² + n² always make a right triangle.",
+   "formula": "(m² − n²)² + (2mn)² = (m² + n²)²",
+   "body": [
+    "A right triangle with whole-number sides, like 3, 4, 5, is called a Pythagorean triple. They look rare, but you can make as many as you want with one recipe.",
+    "Pick two whole numbers m and n, with m bigger than n. The three sides are m² − n², 2mn and m² + n². The last one is always the longest side.",
+    "Try it: m = 2, n = 1 gives 3, 4, 5. m = 3, n = 2 gives 5, 12, 13. m = 4, n = 1 gives 15, 8, 17, and 15² + 8² = 225 + 64 = 289 = 17².",
+    "Here's why it always works. Multiply out the left side: (m² − n²)² + (2mn)² = m⁴ − 2m²n² + n⁴ + 4m²n² = m⁴ + 2m²n² + n⁴. That is exactly (m² + n²)², so the Pythagorean rule a² + b² = c² holds every time.",
+    "Contest tip: learn the small triples by heart (3-4-5, 5-12-13, 8-15-17, 7-24-25) and their multiples like 6-8-10. When a problem gives two sides of a right triangle, check for a triple before you reach for square roots."
+   ],
+   "lesson": "square-the-sides",
+   "img": "make-a-right-triangle.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing a 3, 4, 5 right triangle next to the recipe m squared minus n squared, 2 m n, and m squared plus n squared, with the triples 3-4-5, 5-12-13 and 8-15-17"
   }
  ]
 }
