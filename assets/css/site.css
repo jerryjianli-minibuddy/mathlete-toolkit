@@ -1176,3 +1176,17 @@ main .cdx :focus-visible { outline-color: var(--navy); }
 .qa-quick dd { margin: 2px 0 0; font-size: .95rem; }
 .lesson-more { margin: 14px 0 0; font-size: .88rem; line-height: 1.6; color: var(--muted); }
 .lesson-more b { color: inherit; }
+/* spin-it 3D models on lesson pages (Dec 10) */
+.spin { margin: 22px 0 0; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 14px 14px 12px; box-shadow: var(--shadow); }
+.spin-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 2px 8px; }
+.spin-h strong { font-weight: 900; color: var(--yellow); font-size: 1.05rem; }
+.spin-h span { color: #cfd5e3; font-size: .9rem; }
+.spin canvas { display: block; width: 100%; height: 300px; border-radius: 12px; touch-action: none; cursor: grab; }
+.spin canvas:active { cursor: grabbing; }
+@media (min-width: 720px) { .spin canvas { height: 360px; } }
+.spin-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.spin-b { font: inherit; font-size: .92rem; font-weight: 800; color: #fff; background: var(--navy3); border: 0; border-radius: 999px; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+.spin-b:hover { background: var(--navy2); }
+.spin-b[aria-pressed="true"] { background: var(--yellow); color: var(--navy); }
+.spin-note { margin: 10px 2px 0; font-weight: 600; color: #e8ecf5; font-size: .98rem; min-height: 3em; }
+.spin :focus-visible { outline-color: var(--yellow); }

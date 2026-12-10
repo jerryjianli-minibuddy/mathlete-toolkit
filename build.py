@@ -79,7 +79,7 @@ e = html.escape
 # Cache stamp for site.css and site.js, so phones load the new file the moment a change goes live (Nov 10).
 def _asset_v():
     h = hashlib.sha1()
-    for f in ("assets/css/site.css", "assets/js/site.js"):
+    for f in ("assets/css/site.css", "assets/js/site.js", "assets/js/spin3d.js"):
         with open(os.path.join(ROOT, f), "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()[:8]
@@ -1175,6 +1175,81 @@ def contest_more(l, root):
     return f'<p class="lesson-more"><b>Contest day coming?</b> {" &middot; ".join(links)} &middot; <a href="{root}contests/">All contest dates</a></p>'
 
 
+# ---------- spin-it 3D models (Dec 10, Jian: "Approve all 3", idea 2: small 3D models next to geometry lessons that
+# kids can rotate themselves). Drawn by assets/js/spin3d.js on a canvas, no library; the script loads only on these pages.
+# Each button: (label, attrs, note). attrs: mode= changes the model, view="yaw,pitch" turns to a view, auto=1 spins again.
+SPIN = {
+    "sort-the-cubes": dict(
+        cfg={"type": "painted", "n": 5, "mode": "all"},
+        alt="A 5 by 5 by 5 cube of little cubes, colored by how many faces got paint",
+        buttons=[
+            ("All 125", 'data-mode="all"', "125 little cubes. The colors show how many faces got paint. Tap a button to pull out one kind."),
+            ("3 faces", 'data-mode="3"', "Corners: 8 cubes have 3 painted faces. A cube always has 8 corners, whatever its size."),
+            ("2 faces", 'data-mode="2"', "Edges: each of the 12 edges has 5 − 2 = 3 middle cubes, so 12 × 3 = 36 cubes have 2 painted faces."),
+            ("1 face", 'data-mode="1"', "Faces: each of the 6 faces has a 3 × 3 middle, so 6 × 9 = 54 cubes have 1 painted face."),
+            ("No paint", 'data-mode="0"', "Inside: a 3 × 3 × 3 block, so 27 cubes have no paint. Check: 8 + 36 + 54 + 27 = 125."),
+        ]),
+    "count-the-faces": dict(
+        cfg={"type": "stairs", "h": [4, 3, 2, 1], "yaw": -0.5, "pitch": 0.4},
+        alt="Ten cubes glued into a staircase 4 steps tall",
+        buttons=[
+            ("Spin", 'data-auto="1"', "Ten cubes in a staircase 4 steps tall. Turn it and count the squares you see from each side."),
+            ("Front", 'data-view="0,0"', "Front: 10 squares. The back shows the same 10."),
+            ("Top", 'data-view="0,1.5708"', "Top: 4 squares, one on each step. The bottom shows 4 too."),
+            ("Side", 'data-view="-1.5708,0"', "Side: 4 squares, and the other side shows 4 too. Total: 2 × (10 + 4 + 4) = 36 square cm."),
+        ]),
+    "top-view-first": dict(
+        cfg={"type": "stack", "h": [[3, 2, 1], [2, 2, 1], [1, 1, 1]], "yaw": -0.6, "pitch": 0.5},
+        alt="An example stack of cubes on a 3 by 3 base, with the height written on top of each column",
+        buttons=[
+            ("Spin", 'data-auto="1"', "An example stack on a 3 by 3 base. From the side, some cubes hide behind others."),
+            ("Top view", 'data-view="0,1.5708"', "From the top, read the height in each square: 3 + 2 + 1 + 2 + 2 + 1 + 1 + 1 + 1 = 14 cubes."),
+        ]),
+    "square-the-sides": dict(
+        cfg={"type": "sphere", "a": 4, "mode": "faces", "yaw": -0.5, "pitch": 0.35},
+        alt="A cube with edge 4 and a sphere inside it, touching its faces, its edges or its corners",
+        buttons=[
+            ("Touches faces", 'data-mode="faces"', "Cube edge 4. The sphere inside touches the middle of all 6 faces, so its radius is half the edge: 2."),
+            ("Touches edges", 'data-mode="edges"', "This sphere touches all 12 edges at their middles. Radius = half a face diagonal = √(4² + 4²) ÷ 2 = 2√2, about 2.83."),
+            ("Through corners", 'data-mode="corners"', "This sphere passes through all 8 corners. Radius = half the space diagonal = √(4² + 4² + 4²) ÷ 2 = 2√3, about 3.46."),
+        ]),
+}
+
+
+SPIN_ON_LESSONS = False  # off until the preview page passes a phone check
+
+
+def page_spin_preview():
+    """Unlinked, noindex page with every spin-it model, for checking on a phone before the lessons get them."""
+    root = "../"
+    body = head(f"Spin-it preview | {NAME}", "Preview of the spin-it 3D models.", "spin-preview/", root, noindex=True)
+    body += nav(root, "lessons")
+    body += '<main id="main"><div class="wrap" style="max-width:760px;padding-top:24px;padding-bottom:40px">'
+    for slug in SPIN:
+        body += f"<h2>{e(slug)}</h2>" + spin_block(slug, root, force=True).replace(
+            f'<script src="{root}assets/js/spin3d.js?v={ASSET_V}" defer></script>', "")
+    body += f'</div></main><script src="{root}assets/js/spin3d.js?v={ASSET_V}" defer></script>'
+    body += foot(root)
+    write("spin-preview/index.html", body)
+
+
+def spin_block(slug, root, force=False):
+    m = SPIN.get(slug)
+    if not force and not SPIN_ON_LESSONS:
+        return ""
+    if not m:
+        return ""
+    btns = "".join(
+        f'<button type="button" class="spin-b" {a} data-note="{e(n)}" aria-pressed="{"true" if i == 0 else "false"}">{e(t)}</button>'
+        for i, (t, a, n) in enumerate(m["buttons"]))
+    return (f'<figure class="spin" data-spin="{e(json.dumps(m["cfg"]))}">'
+            f'<figcaption class="spin-h"><strong>Spin it yourself</strong> <span>Drag the model to turn it.</span></figcaption>'
+            f'<canvas tabindex="0" role="img" aria-label="{e(m["alt"])}. Drag or use the arrow keys to turn it."></canvas>'
+            f'<div class="spin-bar" role="group" aria-label="Change the model">{btns}</div>'
+            f'<p class="spin-note" aria-live="polite">{e(m["buttons"][0][2])}</p></figure>'
+            f'<script src="{root}assets/js/spin3d.js?v={ASSET_V}" defer></script>')
+
+
 def page_lesson(l, lessons):
     root = "../../"
     i = lessons.index(l)
@@ -1232,6 +1307,7 @@ def page_lesson(l, lessons):
    <div class="lesson-main">
     {embed(l, root, eager=True)}
     <div class="lesson-actions">{status}</div>
+    {spin_block(l["slug"], root)}
     {next_up}
    </div>
    <aside class="lesson-side">
@@ -3607,6 +3683,7 @@ def main():
     page_gifts()
     LIVE_SLUGS.update({l['slug']: l['tool'] for l in lessons if l['live']})
     page_math_corner()
+    page_spin_preview()
     page_cheatsheet(lessons)
     page_plan()
     page_amc8_plan(lessons)
