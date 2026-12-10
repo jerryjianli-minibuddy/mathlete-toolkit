@@ -1216,21 +1216,7 @@ SPIN = {
 }
 
 
-SPIN_ON_LESSONS = False  # off until the preview page passes a phone check
-
-
-def page_spin_preview():
-    """Unlinked, noindex page with every spin-it model, for checking on a phone before the lessons get them."""
-    root = "../"
-    body = head(f"Spin-it preview | {NAME}", "Preview of the spin-it 3D models.", "spin-preview/", root, noindex=True)
-    body += nav(root, "lessons")
-    body += '<main id="main"><div class="wrap" style="max-width:760px;padding-top:24px;padding-bottom:40px">'
-    for slug in SPIN:
-        body += f"<h2>{e(slug)}</h2>" + spin_block(slug, root, force=True).replace(
-            f'<script src="{root}assets/js/spin3d.js?v={ASSET_V}" defer></script>', "")
-    body += f'</div></main><script src="{root}assets/js/spin3d.js?v={ASSET_V}" defer></script>'
-    body += foot(root)
-    write("spin-preview/index.html", body)
+SPIN_ON_LESSONS = True
 
 
 def spin_block(slug, root, force=False):
@@ -3683,7 +3669,6 @@ def main():
     page_gifts()
     LIVE_SLUGS.update({l['slug']: l['tool'] for l in lessons if l['live']})
     page_math_corner()
-    page_spin_preview()
     page_cheatsheet(lessons)
     page_plan()
     page_amc8_plan(lessons)
