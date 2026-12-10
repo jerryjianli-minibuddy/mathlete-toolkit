@@ -634,6 +634,28 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing a 3, 4, 5 right triangle next to the recipe m squared minus n squared, 2 m n, and m squared plus n squared, with the triples 3-4-5, 5-12-13 and 8-15-17"
+  },
+  {
+   "slug": "last-digit-of-a-giant-power",
+   "date": "2026-12-10",
+   "kind": "fact",
+   "tag": "Number trick",
+   "title": "Find the last digit of 7 to the 100th power in seconds",
+   "desc": "7 to the 100th power has 85 digits, but its last digit is easy to find. Last digits of powers repeat in a short cycle, so you only need a remainder.",
+   "summary": "Last digits of powers repeat in a cycle, so 7¹⁰⁰ ends in 1 and 2²⁰²⁶ ends in 4.",
+   "formula": "7, 49, 343, 2401 → last digits 7, 9, 3, 1, then repeat",
+   "body": [
+    "7 to the 100th power is a number with 85 digits. No calculator in your classroom can show it all. But you can find its last digit in your head.",
+    "Only the last digit of each power matters for the next last digit. Watch: 7¹ = 7, 7² = 49, 7³ = 343, 7⁴ = 2401. The last digits go 7, 9, 3, 1. Multiply 2401 by 7 and you get 16807, which ends in 7 again, so the cycle 7, 9, 3, 1 repeats forever.",
+    "The cycle is 4 long. 100 divided by 4 leaves remainder 0, so 7¹⁰⁰ lands on the end of a cycle, the same spot as 7⁴. Its last digit is 1.",
+    "Try it with this year's number. Powers of 2 end in 2, 4, 8, 6, then repeat. 2026 divided by 4 leaves remainder 2, so 2²⁰²⁶ ends in the second digit of the cycle: 4.",
+    "Contest tip: when a problem asks for the last digit or a remainder of a huge power, write the first few powers, find where the pattern starts over, and use the remainder to jump straight to the answer."
+   ],
+   "lesson": "find-the-cycle",
+   "img": "last-digit-of-a-giant-power.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing the powers 7, 49, 343 and 2401 with their last digits 7, 9, 3, 1 going around a loop, and the answer that 7 to the 100th power ends in 1"
   }
  ]
 }
