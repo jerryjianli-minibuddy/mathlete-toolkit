@@ -14,7 +14,7 @@
 
   /* ---------- models: each returns {cubes:[{p:[x,y,z],c:color,label?}], r:radius} or a sphere model ---------- */
   function painted(n, mode) {
-    var out = [], m = n - 1, cols = { 3: COL.c, 2: COL.y, 1: COL.g, 0: COL.b };
+    var out = [], m = n - 1, cols = { 3: "#8F7CF0", 2: "#F28C38", 1: "#2FB59B", 0: "#A7B0C0" };
     for (var x = 0; x < n; x++) for (var y = 0; y < n; y++) for (var z = 0; z < n; z++) {
       var k = (x === 0 || x === m) + (y === 0 || y === m) + (z === 0 || z === m);
       if (mode === "all" || String(k) === mode) out.push({ p: [x, y, z], c: cols[k] });
