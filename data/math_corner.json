@@ -2,6 +2,47 @@
  "_note": "Math Corner (Nov 12, Jian): news plus math facts, blog style. Each post gets /math-corner/<slug>/. kind news: url is the original article we read, shown as 'Read the original article'. kind fact: check the math before adding. lesson: a lesson slug, linked only once that lesson is live. Home strip: newest 2 news (last ~2 months) plus newest 2 facts. Our own words only; reputable sources; nothing political or scary. PICTURES (Nov 12, Jian 'Do that'): every post gets one, in assets/img/mc/. Use a photo only when its own Wikimedia Commons (or NASA / university) page shows public domain, CC0, CC BY or CC BY-SA; save it as <slug>.webp (max 960 wide) plus a 480x270 <slug>-card.webp, and fill img_credit, img_license, img_license_url, img_page (the file page). Never use news-site or organizer photos. Otherwise draw our own <slug>.svg (640x360, brand colors) with no credit fields. Always set img_alt, img_w, img_h. A post with no picture falls back to math-corner.svg. Dec 4 2026 (Jian 'Rename facts only'): fact posts show the label \"Wait, That's True?\" (build.py FACTS_NAME), set automatically for kind fact; news keeps its own tag.",
  "posts": [
   {
+   "slug": "riemann-hypothesis-proof-claimed",
+   "date": "2026-12-04",
+   "kind": "news",
+   "tag": "Discovery",
+   "title": "A proof of the famous Riemann hypothesis is claimed, checked by computer",
+   "desc": "A mathematician says he and an AI proved the Riemann hypothesis, the 167-year-old puzzle about prime numbers. What happened and what still needs checking, in plain words.",
+   "summary": "A mathematician says that, working with an AI, he proved the Riemann hypothesis about prime numbers, and a computer program has checked every step.",
+   "body": [
+    "The Riemann hypothesis is a guess from 1859 about how prime numbers like 2, 3, 5 and 7 are spread out along the number line. It is one of seven Millennium Prize Problems, each with a $1 million prize. In October we wrote about an AI proving a weaker version of it.",
+    "On November 20, 2026, Levent Alpöge, a mathematician at the AI company Anthropic, said that working with its AI, Claude, he had found a proof of the full Riemann hypothesis. Instead of a normal paper, he shared about 17 million lines of code for Lean, a program that checks every step of a proof the way a spell checker checks every word.",
+    "On December 4, the Clay Mathematics Institute, which runs the $1 million prize, called the news historic but has not awarded the prize. Mathematicians still need to read and understand the proof themselves, and Clay says that careful work will take time."
+   ],
+   "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+   "source": "Clay Mathematics Institute",
+   "lesson": "prime-factor-split",
+   "img": "riemann-hypothesis-proof-claimed.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Prime numbers 2 to 37 in a row above a box that says 17 million lines checked by computer, with a green check mark"
+  },
+  {
+   "slug": "fair-sharing-not-always-possible",
+   "date": "2026-12-02",
+   "kind": "news",
+   "tag": "Discovery",
+   "title": "A popular rule for fair sharing can't always work, math shows",
+   "desc": "Mathematicians found that a popular rule for fair sharing can't always be met. A plain-words look at the new result about dividing things fairly.",
+   "summary": "When things can't be cut in half, a popular rule for fair sharing can't always be met, mathematicians found with help from a computer search.",
+   "body": [
+    "Picture three kids splitting a pile of toys that can't be cut in half. Mathematicians call a split fair, in one popular sense, if any jealousy would vanish once you took away even the least wanted toy from the other kid's pile. Since 2016 they have wondered whether a split like that is always possible.",
+    "Now a team including Hannaneh Akrami and Kurt Mehlhorn of the Max Planck Institute for Informatics in Germany has shown the answer is no. A computer search found a case with 3 people and 8 items where no split passes the test. Mehlhorn said the result came as a complete surprise. Researchers at UNSW Sydney then found a simpler example, and the two teams joined forces.",
+    "The tricky cases use wants that real people rarely have, so fair sharing still works in everyday life. One big question is still open: whether a fair split always exists when each toy simply has its own point value and you add them up."
+   ],
+   "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+   "source": "Quanta Magazine",
+   "img": "fair-sharing-not-always-possible.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Three piles of gift boxes of different sizes, with question marks between them"
+  },
+  {
    "slug": "ai-proves-piece-of-riemann-hypothesis",
    "date": "2026-10-19",
    "kind": "news",
