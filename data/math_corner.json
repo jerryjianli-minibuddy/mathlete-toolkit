@@ -697,6 +697,29 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing the powers 7, 49, 343 and 2401 with their last digits 7, 9, 3, 1 going around a loop, and the answer that 7 to the 100th power ends in 1"
+  },
+  {
+   "slug": "zeros-at-the-end-of-100-factorial",
+   "date": "2026-12-12",
+   "kind": "fact",
+   "tag": "Number trick",
+   "title": "How many zeros are at the end of 100 factorial? Count the 5s",
+   "desc": "100 factorial has 158 digits and ends in exactly 24 zeros. Every zero at the end comes from a 2 times 5, so you only need to count the 5s.",
+   "summary": "Every trailing zero is a 2 × 5, so 100! ends in 20 + 4 = 24 zeros.",
+   "formula": "Zeros at the end of n! = n÷5 + n÷25 + n÷125 + … (whole parts only)",
+   "body": [
+    "100 factorial, written 100!, means 1 × 2 × 3 × … × 100. The answer has 158 digits. You can still find how many zeros sit at its end without multiplying anything.",
+    "A zero at the end of a number comes from a factor of 10, and 10 = 2 × 5. Even numbers give lots of 2s, so the 5s run out first. Count the 5s and you have counted the zeros.",
+    "Every multiple of 5 from 5 to 100 gives one 5. That is 100 ÷ 5 = 20. But 25, 50, 75 and 100 are 5 × 5, so each gives a second 5. That is 100 ÷ 25 = 4 more. Total: 20 + 4 = 24 zeros.",
+    "Check it on a small one: 10! = 3,628,800. The multiples of 5 are 5 and 10, two 5s, so two zeros at the end. It works.",
+    "Try this year: 2026! ends in 405 + 81 + 16 + 3 = 505 zeros. Divide by 5, 25, 125 and 625, keep only the whole parts, and add.",
+    "Contest tip: when a problem asks about zeros at the end of a big product, break it into primes and count the 2 × 5 pairs. The smaller count wins."
+   ],
+   "lesson": "prime-factor-split",
+   "img": "zeros-at-the-end-of-100-factorial.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing 100 factorial, the multiples of 5 and 25 counted as 20 plus 4, and the answer of 24 zeros at the end"
   }
  ]
 }
