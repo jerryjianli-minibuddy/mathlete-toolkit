@@ -6,7 +6,7 @@
    "date": "2026-12-04",
    "kind": "news",
    "tag": "Discovery",
-   "title": "A proof of the famous Riemann hypothesis is claimed, checked by computer",
+   "title": "A mathematician says he has proved the famous Riemann hypothesis",
    "desc": "A mathematician says he and an AI proved the Riemann hypothesis, the 167-year-old puzzle about prime numbers. What happened and what still needs checking, in plain words.",
    "summary": "A mathematician says that, working with an AI, he proved the Riemann hypothesis about prime numbers, and a computer program has checked every step.",
    "body": [
@@ -20,7 +20,7 @@
    "img": "riemann-hypothesis-proof-claimed.svg",
    "img_w": 640,
    "img_h": 360,
-   "img_alt": "Prime numbers 2 to 37 in a row above a box that says 17 million lines checked by computer, with a green check mark"
+   "img_alt": "Prime numbers 2 to 37 in a row above a box that says 17 million lines of proof code, with a green check mark"
   },
   {
    "slug": "fair-sharing-not-always-possible",
