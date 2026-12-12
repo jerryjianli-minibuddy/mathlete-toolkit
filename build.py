@@ -2386,6 +2386,98 @@ AMC8_WEEKS = [
 ]
 
 
+# Study-plan Q&A (Dec 12, Jian's "Start the Q&A sections"): how-to-prepare questions parents search, on the three
+# study-plan pages. Facts checked Dec 12, 2026 on maa.org (AMC 8 page and the AMC 8 Teachers Manual: 25 questions,
+# 40 minutes, grade 8 and below, topics, no calculators), the MATHCOUNTS Guide for New Coaches and Official Rules
+# Highlights (rounds, times, calculators, score = Sprint + 2 x Target, max 46, 4 levels, top 4 per state) and
+# mathkangaroo.org (scoring page and test FAQ: 24 or 30 questions, 75 minutes, 3/4/5 points, no penalty, grades 1-12).
+QA_CHECKED = "December 12, 2026"
+
+
+def amc8_plan_qa(root):
+    return [
+        ("How do I prepare for the AMC 8?",
+         "Learn one key move at a time, try a few problems on it, then take a timed practice test and redo every miss the next day. "
+         "The plan below does that over 10 weeks. Start with a diagnostic to see which key moves need the most time.",
+         (free_href(root, "amc8", 7), "AMC 8-style diagnostic")),
+        ("How long should my child study for the AMC 8?",
+         "About 20 minutes a day for 10 weeks covers the 10 key moves in this plan. With only two weeks left, a shorter sprint covers the same ground.",
+         (f"{root}amc-8-winter-break-sprint/", "14-day sprint")),
+        ("How many questions are on the AMC 8?",
+         "25 questions in 40 minutes, so a little over a minute and a half for each one. It is open to students in grade 8 and below.",
+         None),
+        ("Can you use a calculator on the AMC 8?",
+         "No. The MAA does not allow calculators, phones or smartwatches. Students may bring pencils, erasers, a ruler and blank scratch paper.",
+         None),
+        ("What topics are on the AMC 8?",
+         "The MAA lists counting and probability, estimation, proportional reasoning, geometry including the Pythagorean theorem, "
+         "spatial visualization, and reading graphs and tables. Later questions can use beginning algebra and coordinate geometry.",
+         (f"{root}amc-8-cheat-sheet/", "AMC 8 cheat sheet")),
+        ("Is the AMC 8 hard?",
+         "The questions get harder as the test goes on. The first ones use school math and the last ones are hard even for strong students, "
+         "so a realistic score goal helps.",
+         (f"{root}amc-8-scores/", "Good AMC 8 scores")),
+        ("Can my child prepare for the AMC 8 on their own?",
+         "Yes. Each week has a full video lesson, and every question on our practice tests has a QR code beside it that opens the lesson for that problem, "
+         "so a child can check a miss and learn the key move without waiting for help.",
+         (f"{root}lessons/", "Browse the lessons")),
+    ], f"Contest facts from maa.org, checked {QA_CHECKED}. Rules can change, so confirm there. {NAME} is not affiliated with the MAA."
+
+
+def mathcounts_plan_qa(root):
+    return [
+        ("How do I prepare for MATHCOUNTS?",
+         "Learn one key move a week and take a Sprint and Target practice test on it, then redo every miss. "
+         "MATHCOUNTS itself says practice competitions are the best way to prepare.",
+         (free_href(root, "mathcounts", 7), "MATHCOUNTS-style diagnostic")),
+        ("What are the MATHCOUNTS rounds?",
+         "Sprint: 30 problems in 40 minutes. Target: 8 problems given in pairs, 6 minutes a pair. Team: 10 problems in 20 minutes. "
+         "Some competitions also hold a fast head-to-head Countdown Round.",
+         None),
+        ("Can you use a calculator in MATHCOUNTS?",
+         "Only in the Target and Team rounds. Calculators are not allowed in the Sprint and Countdown rounds.",
+         None),
+        ("How is MATHCOUNTS scored?",
+         "A student's score is the number of Sprint problems right plus twice the number of Target problems right, so the top score is 46.",
+         None),
+        ("Who can take MATHCOUNTS?",
+         "Students in grades 6, 7 and 8. They enter through a school team, and a student whose school doesn't take part can enter on their own.",
+         (f"{root}how-to-register/mathcounts/", "How to register")),
+        ("How do you get to MATHCOUNTS nationals?",
+         "There are 4 levels: school, chapter, state and national. The top 4 students at each state competition go to nationals, all expenses paid.",
+         None),
+        ("Can my child prepare for MATHCOUNTS on their own?",
+         "Yes. Each week has a full video lesson, and every question on our practice tests has a QR code beside it that opens the lesson for that problem, "
+         "so a child can check a miss and learn the key move without waiting for help.",
+         (f"{root}lessons/", "Browse the lessons")),
+    ], f"Contest facts from mathcounts.org, checked {QA_CHECKED}. Rules can change, so confirm there. {NAME} is not affiliated with the MATHCOUNTS Foundation."
+
+
+def kangaroo_plan_qa(root):
+    return [
+        ("How do I prepare for Math Kangaroo?",
+         "Pick your child's grade track below. Each week, watch one key move lesson, take a practice test on it and redo every miss the next day.",
+         (f"{root}free/", "Start with a diagnostic")),
+        ("What grades can take Math Kangaroo?",
+         "Grades 1 to 12, and kindergartners can take the grade 1 test. Math Kangaroo USA says a child should be able to read and work on their own at their grade level.",
+         (f"{root}how-to-register/math-kangaroo/", "How to register")),
+        ("How many questions are on Math Kangaroo?",
+         "24 questions for grades 1 to 4 and 30 for grade 5 and up, in 75 minutes.",
+         None),
+        ("How is Math Kangaroo scored?",
+         "A third of the questions are worth 3 points, a third 4 and a third 5. No points are taken away for a wrong answer, "
+         "so it pays to answer every question. The top score is 96 for grades 1 to 4 and 120 for grade 5 and up.",
+         None),
+        ("How long should my child prepare for Math Kangaroo?",
+         "About 15 to 20 minutes a day for 12 weeks covers the 12 key moves in each grade track here.",
+         None),
+        ("Can my child prepare for Math Kangaroo on their own?",
+         "Yes. Each week has a full video lesson with a QR code to it, and every question on our practice tests has a QR code beside it that opens the lesson for that problem, "
+         "so a child can check a miss and learn the key move without waiting for help.",
+         (f"{root}lessons/", "Browse the lessons")),
+    ], f"Contest facts from mathkangaroo.org, checked {QA_CHECKED}. Rules can change, so confirm there. {NAME} is not affiliated with Math Kangaroo USA."
+
+
 def page_amc8_plan(lessons):
     root = "../"
     by_id = {l["id"]: l for l in lessons}
@@ -2410,9 +2502,10 @@ def page_amc8_plan(lessons):
    </ol>
   </li>""")
     pack = (f'<a class="btn btn-primary btn-lg" href="{e(m["pack"])}" rel="noopener">All 10 tests, {PACK_PRICE}</a>' if m else "")
+    qh, ql = quick_answers(*amc8_plan_qa(root), title="AMC 8 questions parents ask")
     body = head(f"AMC 8 in 10 Weeks: One Key Move a Week | {NAME}",
                 "A 10-week AMC 8 study plan: one key move a week, with a full video lesson, three practice problems and a matching practice test.",
-                "amc-8-in-10-weeks/", root)
+                "amc-8-in-10-weeks/", root, extra=ql)
     body += nav(root, "plan")
     body += f"""<section class="page-head">
  <div class="wrap">
@@ -2429,6 +2522,7 @@ def page_amc8_plan(lessons):
  <ol class="a8-plan">
   {"".join(cards)}
  </ol>
+ {qh}
  <div class="a8-end">
   <h2>Want all 10 tests in one go?</h2>
   <p>The AMC 8-style Countdown Pack has every test in this plan, each with a worked answer key and a QR code next to every question.</p>
@@ -2573,9 +2667,10 @@ def page_kangaroo_plan(lessons):
   <ol class="a8-plan">{"".join(cards)}</ol>
   {pack}
  </section>""")
+    qh, ql = quick_answers(*kangaroo_plan_qa(root), title="Math Kangaroo questions parents ask")
     body = head(f"Math Kangaroo in 12 Weeks: A Study Plan for Grades 1 to 6 | {NAME}",
                 "A 12-week Math Kangaroo study plan for grades 1-2, 3-4 and 5-6: one key move a week, with a full video lesson and a matching practice test.",
-                "math-kangaroo-in-12-weeks/", root)
+                "math-kangaroo-in-12-weeks/", root, extra=ql)
     body += nav(root, "plan")
     body += f"""<section class="page-head">
  <div class="wrap">
@@ -2588,6 +2683,7 @@ def page_kangaroo_plan(lessons):
 </section>
 <section class="sec sec-tight"><div class="wrap">
  {"".join(tracks)}
+ {qh}
  {FINAL_SALE}
  <p class="test-note">"Kangaroo-style" tests are written in the style of Math Kangaroo. Key Move Math is not affiliated with or endorsed by Math Kangaroo USA. Every problem is our own.</p>
 </div></section>
@@ -2622,9 +2718,10 @@ def page_mathcounts_plan(lessons):
     <ol class="a8-steps"><li><b>Learn:</b> {lesson}</li><li><b>Test:</b> {test}. Sprint round first, then the Target pairs. Redo every miss the next day.{last}</li></ol>
    </li>""")
     pack = (f'<p class="kg-pack"><a class="btn btn-primary btn-lg" href="{e(m["pack"])}" rel="noopener">All 10 tests, {PACK_PRICE}</a></p>' if m else "")
+    qh, ql = quick_answers(*mathcounts_plan_qa(root), title="MATHCOUNTS questions parents ask")
     body = head(f"MATHCOUNTS in 10 Weeks: A Study Plan for Grades 6 to 8 | {NAME}",
                 "A 10-week MATHCOUNTS study plan for grades 6 to 8: one key move a week, with a full video lesson and a matching Sprint and Target practice test.",
-                "mathcounts-in-10-weeks/", root)
+                "mathcounts-in-10-weeks/", root, extra=ql)
     body += nav(root, "plan")
     body += f"""<section class="page-head">
  <div class="wrap">
@@ -2638,6 +2735,7 @@ def page_mathcounts_plan(lessons):
 <section class="sec sec-tight"><div class="wrap">
  <ol class="a8-plan">{"".join(cards)}</ol>
  {pack}
+ {qh}
  {FINAL_SALE}
  <p class="test-note">"MATHCOUNTS-style" tests are written in the style of MATHCOUNTS. Key Move Math is not affiliated with or endorsed by the MATHCOUNTS Foundation. Every problem is our own.</p>
 </div></section>
@@ -3107,9 +3205,12 @@ def quick_answers(items, note, title="Quick answers"):
     """items: [(question, answer)]. Returns (html, FAQPage JSON-LD script)."""
     if not items:
         return "", ""
-    dl = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>" for q, a in items)
+    # An item may carry a third part, (href, label): a link shown after the visible answer only (Dec 12 study-plan Q&A).
+    items = [tuple(x) + (None,) * (3 - len(x)) for x in items]
+    dl = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}" + (f' <a href="{lk[0]}">{e(lk[1])} &rarr;</a>' if lk else "") + "</dd></div>"
+                 for q, a, lk in items)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in items]}
     return (f'<section class="qa-quick" aria-label="{e(title)}"><h2>{e(title)}</h2><dl>{dl}</dl>'
             f'<p class="glance-note">{e(note)}</p></section>',
             f'<script type="application/ld+json">{json.dumps(ld)}</script>')
