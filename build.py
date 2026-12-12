@@ -2398,7 +2398,7 @@ def amc8_plan_qa(root):
     return [
         ("How do I prepare for the AMC 8?",
          "Learn one key move at a time, try a few problems on it, then take a timed practice test and redo every miss the next day. "
-         "The plan below does that over 10 weeks. Start with a diagnostic to see which key moves need the most time.",
+         "The plan above does that over 10 weeks. Start with a diagnostic to see which key moves need the most time.",
          (free_href(root, "amc8", 7), "AMC 8-style diagnostic")),
         ("How long should my child study for the AMC 8?",
          "About 20 minutes a day for 10 weeks covers the 10 key moves in this plan. With only two weeks left, a shorter sprint covers the same ground.",
@@ -2456,7 +2456,7 @@ def mathcounts_plan_qa(root):
 def kangaroo_plan_qa(root):
     return [
         ("How do I prepare for Math Kangaroo?",
-         "Pick your child's grade track below. Each week, watch one key move lesson, take a practice test on it and redo every miss the next day.",
+         "Pick your child's grade track above. Each week, watch one key move lesson, take a practice test on it and redo every miss the next day.",
          (f"{root}free/", "Start with a diagnostic")),
         ("What grades can take Math Kangaroo?",
          "Grades 1 to 12, and kindergartners can take the grade 1 test. Math Kangaroo USA says a child should be able to read and work on their own at their grade level.",
