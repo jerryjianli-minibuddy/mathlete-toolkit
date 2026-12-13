@@ -720,6 +720,29 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing 100 factorial, the multiples of 5 and 25 counted as 20 plus 4, and the answer of 24 zeros at the end"
+  },
+  {
+   "slug": "count-the-divisors-of-360",
+   "date": "2026-12-13",
+   "kind": "fact",
+   "tag": "Number trick",
+   "title": "Count all 24 divisors of 360 without listing one",
+   "desc": "360 has 24 divisors, and you can count them in seconds. Break the number into primes, add 1 to each power, and multiply.",
+   "summary": "360 = 2³ × 3² × 5, so it has (3+1) × (2+1) × (1+1) = 24 divisors.",
+   "formula": "n = pᵃ × qᵇ × rᶜ  →  number of divisors = (a+1)(b+1)(c+1)",
+   "body": [
+    "How many whole numbers divide 360 evenly? Listing them all takes a while and it is easy to miss one. There is a faster way.",
+    "First break 360 into primes: 360 = 2 × 2 × 2 × 3 × 3 × 5, or 2³ × 3² × 5.",
+    "Every divisor of 360 is built from the same primes. It can use 0, 1, 2 or 3 twos (4 choices), 0, 1 or 2 threes (3 choices), and 0 or 1 five (2 choices). Multiply the choices: 4 × 3 × 2 = 24 divisors.",
+    "So the rule is: add 1 to each power, then multiply. Check it on a small one: 12 = 2² × 3, so (2+1) × (1+1) = 6. The divisors are 1, 2, 3, 4, 6 and 12. Six, as promised.",
+    "Bonus surprise: divisors come in pairs, like 4 and 90 for 360. The only numbers with an odd number of divisors are perfect squares, because one pair is a number times itself. 100 = 10 × 10 has 9 divisors.",
+    "Contest tip: when a problem asks how many factors, how many ways to make equal rows, or how many box shapes, break the number into primes first."
+   ],
+   "lesson": "factor-pairs",
+   "img": "count-the-divisors-of-360.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing 360 broken into 2 cubed times 3 squared times 5, then 4 times 3 times 2 choices, and the answer of 24 divisors"
   }
  ]
 }
