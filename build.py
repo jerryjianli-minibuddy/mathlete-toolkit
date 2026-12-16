@@ -2792,6 +2792,17 @@ def practice_pages(lessons):
     return out
 
 
+def tp_more(tp):
+    """Dec 16 (Jian: "make more contents"): a second original problem on the same key move, answer behind a tap."""
+    return "".join(f'<div class="tp-more"><p class="pl-wk">Try another</p><p class="tp-q">{e(m["q"])}</p>'
+                   f'<details class="tp-d"><summary>Answer</summary><p>{e(m["a"])}</p></details></div>'
+                   for m in tp.get("more", []))
+
+
+def tp_count(ls):
+    return sum(1 + len(TOPIC_PROBLEMS[l["id"]].get("more", [])) for l in ls)
+
+
 def page_practice_topic(k, name, slug, ls, pages):
     root = "../../"
     cname, style, anchor, tests_line, plan = PRACTICE_CONTESTS[k]
@@ -2824,13 +2835,14 @@ def page_practice_topic(k, name, slug, ls, pages):
     <p class="tp-q">{e(tp['q'])}</p>
     <details class="tp-d"><summary>Key move</summary><p>{e(l['rule'])}</p><p class="tp-trap"><b>The trap:</b> {e(l['trap'])}</p></details>
     {ans}
+    {tp_more(tp)}
     <p class="tp-go"><a href="{root}lessons/{l['slug']}/">Watch the lesson</a></p>
    </li>""")
     others = [p for p in pages if p[0] == k and p[2] != slug]
-    other_html = "".join(f'<li><a href="../{p[2]}/"><b>{e(cname)} {e(p[1])} problems</b><span>{len(p[3])} problems</span></a></li>' for p in others)
+    other_html = "".join(f'<li><a href="../{p[2]}/"><b>{e(cname)} {e(p[1])} problems</b><span>{tp_count(p[3])} problems</span></a></li>' for p in others)
     plan_li = (f'<li><a href="{root}{plan}"><b>{e(cname)} study plan</b><span>One key move a week</span></a></li>' if plan else "")
     title = f"{cname} {name.title().replace(' And ', ' and ')} Problems with Answers and Video Lessons | {NAME}"
-    desc = (f"{len(ls)} {cname} {name} practice problems for {glabel.lower()}, each with its key move, "
+    desc = (f"{tp_count(ls)} {cname} {name} practice problems for {glabel.lower()}, each with its key move, "
             f"the answer and a full video lesson. Kids can work through them on their own.")
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -2843,7 +2855,7 @@ def page_practice_topic(k, name, slug, ls, pages):
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{root}">Home</a></li><li><a href="{root}practice/">Practice by topic</a></li><li><span aria-current="page">{e(cname)} {e(name)}</span></li></ol></nav>
   <p class="eyebrow">{e(cname)} &middot; {glabel}</p>
   <h1>{e(cname)} {e(name)} problems</h1>
-  <p class="lead">{len(ls)} problems in the style of {e(cname)}. Try each one, then tap for the key move and the answer. Stuck? Scan the QR code or watch the lesson.</p>
+  <p class="lead">{tp_count(ls)} problems in the style of {e(cname)}. Try each one, then tap for the key move and the answer. Stuck? Scan the QR code or watch the lesson.</p>
  </div>
 </section>
 <section class="sec sec-tight"><div class="wrap">
@@ -2872,7 +2884,7 @@ def page_practice(pages):
         ps = [p for p in pages if p[0] == k]
         if not ps:
             continue
-        lis = "".join(f'<li><a href="{p[2]}/"><b>{e(cname)} {e(p[1])} problems</b><span>{len(p[3])} problems</span></a></li>' for p in ps)
+        lis = "".join(f'<li><a href="{p[2]}/"><b>{e(cname)} {e(p[1])} problems</b><span>{tp_count(p[3])} problems</span></a></li>' for p in ps)
         blocks.append(f'<div class="tc-box"><h2>{e(cname)}</h2><ul class="sc-next">{lis}</ul></div>')
     body = head(f"Competition Math Practice Problems by Topic | {NAME}",
                 "AMC 8, MATHCOUNTS, Math Kangaroo and Noetic practice problems sorted by topic, each with the key move, the answer and a full video lesson.",

@@ -1150,6 +1150,8 @@ main .cdx :focus-visible { outline-color: var(--navy); }
 .tp-pic { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
 .tp-go { margin: 6px 0 0; }
 .tp-go a { color: var(--navy2); font-weight: 700; }
+.tp-more { margin: 10px 0 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.tp-more .pl-wk { color: var(--navy2); }
 /* Nov 27: pack pitch on /free and pack list on home */
 .fres-why { margin: 0 0 10px; padding-left: 1.1em; }
 .fres-why li { margin: 4px 0; }

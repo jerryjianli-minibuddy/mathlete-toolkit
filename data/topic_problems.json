@@ -7,27 +7,57 @@
 "L3-22": {
 "q": "3 apples weigh the same as 2 pears. One pear weighs the same as 6 plums. How many plums weigh the same as 9 apples?",
 "a": "36 plums",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "2 bananas cost the same as 3 apples. 4 apples cost the same as 1 melon. How many bananas cost the same as 3 melons?",
+"a": "8 bananas"
+}
+]
 },
 "L3-32": {
 "q": "A prime number has exactly 2 factors: 1 and itself. How many primes are there between 80 and 100?",
 "a": "3 primes",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "How many prime numbers are there between 60 and 80?",
+"a": "5 primes"
+}
+]
 },
 "L3-17": {
 "q": "50 peaches are packed into 4 boxes. Every box has at least one peach, and no 2 boxes have the same number. What is the greatest number of peaches one box can hold?",
 "a": "44 peaches",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "30 stickers are shared among 5 kids. Every kid gets at least one, and no two kids get the same number. What is the most stickers one kid can get?",
+"a": "20 stickers"
+}
+]
 },
 "L3-20": {
 "q": "Today is Friday. What day of the week will it be 100 days from now?",
 "a": "Sunday",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "It is 3 PM now. What time will it be 100 hours from now?",
+"a": "7 PM"
+}
+]
 },
 "L3-33": {
 "q": "5 test scores have an average of 86. The first 3 scores have an average of 80. What is the average of the last 2 scores?",
 "a": "95",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "The average age of 4 kids is 9. When their teacher joins them, the average age of all 5 is 14. How old is the teacher?",
+"a": "34"
+}
+]
 },
 "L3-06": {
 "q": "Maya has a jar of marbles. She gives one quarter of them to her brother. Then she gives 2 thirds of what's left to her friend. Now Maya has 12 marbles. How many did she start with?",
@@ -47,12 +77,24 @@
 "L3-12": {
 "q": "Mia bikes 24 miles in 2 hours. At the same speed, how many minutes does she take to bike 30 miles?",
 "a": "150 minutes",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A printer prints 45 pages in 3 minutes. At the same rate, how many pages does it print in 1 hour?",
+"a": "900 pages"
+}
+]
 },
 "L3-23": {
 "q": "A farm has only chickens and cows. There are 20 animals, with 56 legs in all. How many cows are there?",
 "a": "8 cows",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A parking lot has only cars and bikes: 15 in all, with 46 wheels. How many cars are there?",
+"a": "8 cars"
+}
+]
 },
 "L3-35": {
 "q": "How many different triangles have whole-number sides and a perimeter of 15? Triangles with the same 3 side lengths count as one.",
@@ -67,7 +109,13 @@
 "L3-19": {
 "q": "A drawer has 6 red socks, 5 blue socks and 4 green socks, all mixed up. In the dark, what is the fewest socks you must take out to be sure you get 2 blue socks?",
 "a": "12 socks",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A bag has 7 red, 5 yellow and 3 green marbles. Without looking, what is the fewest marbles you must take out to be sure you have at least one of each color?",
+"a": "13 marbles"
+}
+]
 },
 "L3-01": {
 "q": "6 kids line up for a photo. Ana and Ben must stand next to each other. How many different lines are possible?",
@@ -77,7 +125,13 @@
 "L3-14": {
 "q": "An auditorium has 20 rows of seats. The first row has 12 seats, and each row has 3 more seats than the row in front of it. How many seats are in the last row, and how many are there in all?",
 "a": "69 seats, 810 in all",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A stack of cans has 15 cans in the bottom row, 13 in the next row, then 11, and so on, up to 1 can on top. How many rows are there, and how many cans in all?",
+"a": "8 rows, 64 cans"
+}
+]
 },
 "L3-08": {
 "q": "Today, Dad is 4 times as old as Leo. In 18 years, Dad will be twice as old as Leo. How old is Leo now?",
@@ -87,12 +141,24 @@
 "L3-10": {
 "q": "Q, P, 8, plus R, P, 8, equals 1, Q, Q, P. Each letter stands for a different digit. Find P, Q and R.",
 "a": "P = 6, Q = 3, R = 9",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "In AA + BB + CC = ABC, each letter is a different digit, and AA means a 2-digit number with both digits A. Find A, B and C.",
+"a": "A = 1, B = 9, C = 8"
+}
+]
 },
 "L3-25": {
 "q": "A jar has nickels and quarters. There are 3 times as many nickels as quarters. The coins are worth 2 dollars and 40 cents. How many nickels are in the jar?",
 "a": "18 nickels",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A piggy bank has dimes and quarters. There are twice as many dimes as quarters, and the coins are worth 3 dollars and 60 cents. How many coins are in the bank?",
+"a": "24 coins"
+}
+]
 },
 "L3-07": {
 "q": "2 boxes hold 48 marbles in all. Mia moves 6 marbles from the red box to the blue box. Now the boxes are equal. How many were in the red box at first?",
@@ -102,17 +168,35 @@
 "L3-09": {
 "q": "A class has 30 students. 18 play soccer, and 15 play chess. 5 students play neither. How many play both?",
 "a": "8 play both",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A group has 43 kids. 24 have a dog, 19 have a cat, and 7 have neither. How many have both a dog and a cat?",
+"a": "7 kids"
+}
+]
 },
 "L3-26": {
 "q": "A 2-digit number is 54 more than the number with its digits reversed. Its digits add to 12. What is the number?",
 "a": "93",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A 2-digit number plus the number with its digits reversed is 121. The tens digit is 5 more than the ones digit. What is the number?",
+"a": "83"
+}
+]
 },
 "L3-27": {
 "q": "36 desks are arranged in equal rows, with the same number of desks in every row. How many different numbers of rows are possible?",
 "a": "9",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "48 chairs are set up in equal rows, with at least 2 rows and at least 2 chairs in each row. 6 rows of 8 and 8 rows of 6 count as different. How many ways are there?",
+"a": "8 ways"
+}
+]
 },
 "L3-02": {
 "q": "How many 3-digit numbers can you make from the digits 1, 2, 3, 4 and 5? No digit is used twice, and the number must be even.",
@@ -142,7 +226,13 @@
 "L3-31": {
 "q": "A lake is 12 miles away. Kai bikes there and back, riding 12 miles per hour there, and 6 miles per hour on the way back. What is the average speed for the whole trip?",
 "a": "8 miles per hour",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A park is 6 miles from Lena's house. She walks there at 3 miles per hour and runs home the same way at 6 miles per hour. What is her average speed for the whole trip?",
+"a": "4 miles per hour"
+}
+]
 },
 "L3-05": {
 "q": "Sam has one third as many stickers as Mia. Together they have 48 stickers. How many stickers does Mia have?",
@@ -157,7 +247,13 @@
 "L3-37": {
 "q": "Ava stacks 210 small cubes into one solid box. Its length, width and height are all different, and each one is more than one. How many different boxes can she make? A box turned on its side is the same box.",
 "a": "6 boxes",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Leo builds one solid box from 60 small cubes. Its length, width and height are all different, and each is more than 1. How many different boxes can he make? A box turned on its side is the same box.",
+"a": "3 boxes"
+}
+]
 },
 "L3-38": {
 "q": "Campers sit evenly spaced around a campfire. They are numbered 1, 2, 3, and so on, in order. Camper 7 sits directly across the fire from camper 25. How many campers are there?",
@@ -167,7 +263,13 @@
 "L3-39": {
 "q": "A plus sign of squares grows. Figure 1 has 5 squares, figure 2 has 9, figure 3 has 13. Each new figure adds one square to the end of every arm. How many squares are in figure 12?",
 "a": "49 squares",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Toothpicks make squares in a row. 1 square takes 4 toothpicks, 2 squares in a row take 7, and 3 squares take 10. How many toothpicks make 25 squares in a row?",
+"a": "76 toothpicks"
+}
+]
 },
 "L3-40": {
 "q": "One batch of pancakes needs 3 eggs, 4 cups of flour and 2 cups of milk. The kitchen has 40 eggs, 64 cups of flour, 30 cups of milk, and all the syrup you want. How many batches can they make?",
@@ -177,7 +279,13 @@
 "L3-41": {
 "q": "Ava, Ben, Cara and Dev each do a different sport: soccer, tennis, swimming or judo. Ava's sport doesn't use a ball. Ben doesn't play tennis or do judo. Ava and Cara don't do judo. What sport does Dev do?",
 "a": "Dev does judo",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Eli, Fay and Gus each have a different pet: a cat, a dog or a fish. Fay's pet has no fur. Eli's pet doesn't bark. Who has the dog?",
+"a": "Gus has the dog"
+}
+]
 },
 "L3-42": {
 "q": "8 equal square tiles make a rectangle, 4 tiles long and 2 tiles wide. The perimeter of the rectangle is 48 centimeters. What is the area of the rectangle?",
@@ -187,17 +295,35 @@
 "L3-43": {
 "q": "Mr. Park sets up 86 chairs in rows of the same size. He makes 6 full rows, and 8 chairs are left over, not enough for another row. How many chairs are in each row?",
 "a": "13 chairs",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Ms. Lee shares 100 pencils equally among 7 students and has 2 left over. How many pencils does each student get?",
+"a": "14 pencils"
+}
+]
 },
 "L3-44": {
 "q": "Zip the robot takes a secret number and adds 6. Then Zip doubles it, and takes away 5. Out pops 35. What was the secret number?",
 "a": "14",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Lily picks a number, multiplies it by 3, takes away 4, then cuts the result in half. She gets 13. What number did she pick?",
+"a": "10"
+}
+]
 },
 "L3-45": {
 "q": "A cat and a dog stand on a scale together. It reads 42 pounds. The dog and a rabbit weigh 35 pounds. The cat and the rabbit weigh 17. How much do all 3 pets weigh together?",
 "a": "47 pounds",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Amy and Bo have 30 marbles together. Bo and Cy have 26. Amy and Cy have 34. How many marbles does Cy have?",
+"a": "15 marbles"
+}
+]
 },
 "L3-47": {
 "q": "This flat net folds up into a cube. Which of the 4 cubes can it make?",
@@ -247,7 +373,13 @@
 "L3-56": {
 "q": "A gecko is at the bottom of a 16-foot wall. Every day it climbs up 5 feet. Every night it slides back down 3 feet. On which day does it first reach the top?",
 "a": "day 7",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A frog is at the bottom of a 20-foot well. Every day it jumps up 4 feet. Every night it slips back 2 feet. On which day does it first reach the top?",
+"a": "day 9"
+}
+]
 },
 "L3-57": {
 "q": "A big cube is painted red on all 6 sides. Then it's cut into 125 little cubes, 5 by 5 by 5. How many little cubes have paint on exactly 2 faces?",
@@ -317,7 +449,13 @@
 "L3-70": {
 "q": "A snail crawls one half of a meter, then one sixth, then one twelfth, then one twentieth, and so on. Its last crawl is one ninetieth of a meter. How far does it crawl in all?",
 "a": "9/10 meter",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Add up 1/(2×3) + 1/(3×4) + 1/(4×5) + … + 1/(9×10).",
+"a": "2/5"
+}
+]
 },
 "L3-71": {
 "q": "Lily's card has a sun on top, a star on the right, a moon on the bottom, and a heart on the left. Lily turns the card, but does not flip it over. Which card could it be now?",
@@ -497,7 +635,13 @@
 "L3-105": {
 "q": "Stickers cost 25 cents each, or 2 dollars for a pack of 10. You need exactly 34 stickers. What is the least you can pay?",
 "a": "$7",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "Juice boxes cost 60 cents each, or 4 dollars for a pack of 8. You need exactly 21 juice boxes. What is the least you can pay?",
+"a": "$11"
+}
+]
 },
 "L3-106": {
 "q": "10 red balls, 12 blue balls and 8 green balls are packed into boxes. Each box holds 2 balls of different colors. Every ball is used. How many boxes hold one red and one blue ball?",
@@ -542,7 +686,13 @@
 "L3-114": {
 "q": "A shop buys pencils at 3 for one dollar. It sells them at 2 for one dollar. How many pencils must the shop sell to make 10 dollars of profit?",
 "a": "60 pencils",
-"pic": false
+"pic": false,
+"more": [
+{
+"q": "A stand buys lemons at 4 for one dollar and sells them at 3 for one dollar. How many lemons must it sell to make 6 dollars of profit?",
+"a": "72 lemons"
+}
+]
 },
 "L3-115": {
 "q": "Amy, Ben or Cal broke the vase. Amy says, Ben did it. Ben says, Amy is lying. Cal says, I didn't do it. Exactly one of them is telling the truth. Who broke the vase?",

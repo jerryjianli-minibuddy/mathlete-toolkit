@@ -743,6 +743,27 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing 360 broken into 2 cubed times 3 squared times 5, then 4 times 3 times 2 choices, and the answer of 24 divisors"
+  },
+  {
+   "slug": "escher-math-art-exhibit",
+   "date": "2026-12-16",
+   "kind": "news",
+   "tag": "Math and art",
+   "title": "A new museum show reveals the math hidden in M.C. Escher's art",
+   "desc": "A show at the National Museum of Mathematics in New York explores the math in M.C. Escher's famous art: tilings, impossible stairs and shapes that shrink forever.",
+   "summary": "M.C. Escher struggled with school math, yet his tilings and impossible pictures now inspire mathematicians. A New York museum show explores why.",
+   "body": [
+    "M.C. Escher was a Dutch artist born in 1898. He said he never got a passing grade in math at school. Yet his pictures of fish, birds and lizards that fit together with no gaps, and his staircases that seem to climb forever, are loved by mathematicians around the world.",
+    "A show called Mathematics and the Art of M.C. Escher is now at the National Museum of Mathematics in New York City, through February 8, 2027. Quanta Magazine visited and explained the math behind the art.",
+    "Escher got hooked on tilings after seeing the patterns in the Alhambra palace in Spain. Mathematicians had already proved there are exactly 17 kinds of repeating patterns that can cover a flat surface, and Escher learned this from a paper his half-brother sent him. Later the mathematician H.S.M. Coxeter showed him how to tile a curved space where shapes shrink toward the edge of a circle, and Escher used it to draw angels and bats packed into a disk.",
+    "His picture of stairs going every which way even inspired the physicist Roger Penrose to draw the famous impossible triangle. Try it at home: draw a shape that tiles the floor, like a square or a hexagon, then change one side and copy the change onto the opposite side. You have made your own Escher-style tile."
+   ],
+   "url": "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/",
+   "source": "Quanta Magazine",
+   "img": "escher-math-art-exhibit.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art showing a colorful hexagon tiling with no gaps and a circle filled with dots that shrink toward its edge"
   }
  ]
 }
