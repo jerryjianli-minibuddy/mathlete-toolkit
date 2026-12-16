@@ -764,6 +764,29 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art showing a colorful hexagon tiling with no gaps and a circle filled with dots that shrink toward its edge"
+  },
+  {
+   "slug": "squares-on-a-chessboard",
+   "date": "2026-12-16",
+   "kind": "fact",
+   "tag": "Counting",
+   "title": "A chessboard has 204 squares, not 64",
+   "desc": "Count every square on a chessboard, big and small, and you get 204. Count by size and the total is 1 + 4 + 9 + ... + 64.",
+   "summary": "Count by size: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204 squares.",
+   "formula": "squares on an n by n board = 1² + 2² + 3² + ... + n²",
+   "body": [
+    "Ask a friend how many squares are on a chessboard. Most people say 64. That counts only the small ones.",
+    "A 2 by 2 square fits on the board too, and so does a 3 by 3, all the way up to the whole 8 by 8 board. So count by size.",
+    "A 1 by 1 square can start in any of 8 columns and 8 rows: 64. A 2 by 2 square has only 7 starting spots each way: 7 × 7 = 49. A 3 by 3 has 6 × 6 = 36, and so on down to the one 8 by 8 square.",
+    "Add them up: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204. Every size gives a square number, so the answer is the sum of the first eight squares.",
+    "Bonus surprise: count rectangles instead and you get 1,296. A rectangle is picked by 2 of the 9 lines across and 2 of the 9 lines down: 36 × 36 = 1,296.",
+    "Contest tip: when a problem asks how many squares or rectangles are in a grid, sort them by size first, then count each size."
+   ],
+   "lesson": "count-by-size",
+   "img": "squares-on-a-chessboard.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art of a chessboard with a 3 by 3 and a 2 by 2 square outlined, and the count by size from 64 one by one squares down to one 8 by 8, adding to 204"
   }
  ]
 }
