@@ -787,6 +787,30 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art of a chessboard with a 3 by 3 and a 2 by 2 square outlined, and the count by size from 64 one by one squares down to one 8 by 8, adding to 204"
+  },
+  {
+   "slug": "monty-hall-switch-doors",
+   "date": "2026-12-17",
+   "kind": "fact",
+   "tag": "Probability",
+   "title": "The game show puzzle where switching doors doubles your chances",
+   "desc": "Pick a door, the host opens a goat door, and you can switch. Switching wins 2 times out of 3. List every case and see why.",
+   "summary": "Staying wins only if your first pick was right: 1 in 3. Switching wins every other time: 2 in 3.",
+   "formula": "P(win by staying) = 1/3    P(win by switching) = 2/3",
+   "body": [
+    "A prize is behind one of three doors and a goat is behind each of the other two. You pick door 1. The host, who knows where the prize is, opens a different door with a goat behind it. Then he asks: do you want to switch to the last closed door?",
+    "Most people say it does not matter, 50-50. It matters a lot. Switching wins twice as often as staying.",
+    "Make an organized list of where the prize can be. Prize behind door 1: staying wins, switching loses. Prize behind door 2: the host must open door 3, so switching wins. Prize behind door 3: the host must open door 2, so switching wins again.",
+    "Three equally likely cases, and switching wins two of them. Staying wins only when your first guess was right, which happens 1 time in 3.",
+    "The key is that the host is not guessing. He always shows a goat, so his door gives you information. Imagine 100 doors: you pick one, he opens 98 goat doors. Would you keep your first pick now?",
+    "Try it at home with three cups and a coin, about 30 rounds each way. Keep a tally and watch switching pull ahead.",
+    "Contest tip: when a probability answer feels obvious, list every equally likely case before you trust your gut."
+   ],
+   "lesson": "organized-list",
+   "img": "monty-hall-switch-doors.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art of three doors: door 1 picked, door 3 opened to show a goat, and the odds 1 in 3 for staying and 2 in 3 for switching"
   }
  ]
 }
