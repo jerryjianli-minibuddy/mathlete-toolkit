@@ -796,7 +796,7 @@
    "title": "The game show puzzle where switching doors doubles your chances",
    "desc": "Pick a door, the host opens a goat door, and you can switch. Switching wins 2 times out of 3. List every case and see why.",
    "summary": "Staying wins only if your first pick was right: 1 in 3. Switching wins every other time: 2 in 3.",
-   "formula": "P(win by staying) = 1/3    P(win by switching) = 2/3",
+   "formula": "Win by staying: 1/3  ·  Win by switching: 2/3",
    "body": [
     "A prize is behind one of three doors and a goat is behind each of the other two. You pick door 1. The host, who knows where the prize is, opens a different door with a goat behind it. Then he asks: do you want to switch to the last closed door?",
     "Most people say it does not matter, 50-50. It matters a lot. Switching wins twice as often as staying.",
