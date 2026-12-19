@@ -3688,7 +3688,7 @@ def page_qpage(p, prev, nxt):
     pn = "".join([f'<a href="{root}q/{prev[0]}/">&larr; Problem {e(prev[1])}</a>' if prev else "<span></span>",
                   f'<a href="{root}q/{nxt[0]}/">Problem {e(nxt[1])} &rarr;</a>' if nxt else "<span></span>"])
     body += f"""<section class="sec sec-tight"><div class="wrap qp">
- <p class="eyebrow qp-where">{e(where)} &middot; {e(p["grade"])} &middot; Problem {e(lab)}</p>
+ <p class="eyebrow qp-where">{" &middot; ".join(e(x) for x in (where, p["grade"], "Problem " + str(lab)) if x)}</p>
  <div class="qp-q"><p class="qp-num">{e(lab)}</p><div><p class="qp-text">{e(p["q"])}</p>{fig}{ch}</div></div>
  <p class="qp-how">Open one step at a time. As soon as you see the way, close this page and finish it yourself.</p>
  <div class="qp-steps">{det}</div>
