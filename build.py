@@ -3652,6 +3652,60 @@ def page_qr(l):
 """)
 
 
+def _qp_svg(fig, px=150):
+    """build-time: the test PDF sizes figures in inches; on the page draw them at px per inch, shrinking to fit a phone."""
+    def big(m):
+        return f'{m.group(1)}="{float(m.group(2)) * px:.0f}"'
+    return re.sub(r'\b(width|height)="([\d.]+)in"', big, fig)
+
+
+def page_qpage(p, prev, nxt):
+    """Dec 19 (Jian: "yes"): keymovemath.com/q/<code>/, the page a test question's QR code opens. The question and its
+    picture, a first hint, the steps one tap at a time, the answer last, then the key-move video. The PDFs print these
+    codes, so a code's address never changes. noindex: the pages are for the people who hold the test."""
+    root = "../../"
+    path = f"q/{p['code']}/"
+    where = f"{p['contest']}-Style {p['test']}"
+    title = f"{where}, Problem {p['n']}: step-by-step solution | {NAME}"
+    body = head(title, f"Hint, steps and answer for problem {p['n']} of the {where}.", path, root, noindex=True)
+    body += nav(root)
+    fig = f'<div class="qp-fig">{_qp_svg(p["fig"])}</div>' if p.get("fig") else ""
+    if p.get("choices"):
+        ch = '<ol class="qp-ch">' + "".join(f'<li><b>({L})</b> {e(c)}</li>' for L, c in zip("ABCDE", p["choices"])) + "</ol>"
+    elif p.get("choices_html"):
+        ch = f'<div class="qp-chp">{_qp_svg(p["choices_html"], 110)}</div>'
+    else:
+        ch = ""
+    steps = [("First hint", p["hint"])] + [(f"Step {i}", s) for i, s in enumerate(p["steps"], 1)]
+    ans = f'({p["a"]}) {p["value"]}' if p.get("choices") or p.get("choices_html") else f'{p["a"]}{(" " + p["unit"]) if p.get("unit") else ""}'
+    if p.get("choices_html") and not p.get("value"):
+        ans = f'({p["a"]})'
+    det = "".join(f'<details class="qp-d"><summary>{lab}</summary><p>{e(t)}</p></details>' for lab, t in steps)
+    det += f'<details class="qp-d qp-ans"><summary>Answer</summary><p>{e(ans)}</p></details>'
+    lesson = (f'<p class="qp-vid"><a class="btn btn-primary" href="{root}lessons/{p["lesson"]}/">Watch the key move: {e(p["tool"])}</a></p>'
+              if p["lesson"] in LIVE_SLUGS else "")
+    pn = "".join([f'<a href="{root}q/{prev}/">&larr; Problem {p["n"] - 1}</a>' if prev else "<span></span>",
+                  f'<a href="{root}q/{nxt}/">Problem {p["n"] + 1} &rarr;</a>' if nxt else "<span></span>"])
+    body += f"""<section class="sec sec-tight"><div class="wrap qp">
+ <p class="eyebrow qp-where">{e(where)} &middot; {e(p["grade"])} &middot; Problem {p["n"]} of {p["of"]}</p>
+ <div class="qp-q"><p class="qp-num">{p["n"]}</p><div><p class="qp-text">{e(p["q"])}</p>{fig}{ch}</div></div>
+ <p class="qp-how">Open one step at a time. As soon as you see the way, close this page and finish it yourself.</p>
+ <div class="qp-steps">{det}</div>
+ {lesson}
+ <nav class="qp-pn" aria-label="Other problems">{pn}</nav>
+ <p class="qp-aff">Original practice problem. Not affiliated with or endorsed by the contest's organizer.</p>
+</div></section>
+<script>document.querySelectorAll('.qp-steps').forEach(function(w){{var d=w.querySelectorAll('details');d.forEach(function(x,i){{if(i>0)x.hidden=true;x.addEventListener('toggle',function(){{if(x.open&&d[i+1])d[i+1].hidden=false;}});}});}});</script>
+"""
+    body += foot(root, cta=False)
+    write(path + "index.html", body)
+
+
+def load_qpages():
+    pth = os.path.join(ROOT, "data", "qpages.json")
+    return json.load(open(pth, encoding="utf-8")) if os.path.exists(pth) else {}
+
+
 def load_upcoming():
     p = os.path.join(ROOT, "data", "upcoming_tools.json")
     return json.load(open(p))["tools"] if os.path.exists(p) else []
@@ -3803,6 +3857,11 @@ def main():
     for l in lessons:
         page_qr(l)
     taken = {int(l["tool_num"]) for l in lessons}
+    qp = load_qpages()
+    for p in qp.values():
+        pre = p["code"].rsplit("-", 1)[0]
+        prev, nxt = f"{pre}-{p['n'] - 1}", f"{pre}-{p['n'] + 1}"
+        page_qpage(p, prev if prev in qp else None, nxt if nxt in qp else None)
     for t in load_upcoming():
         if int(t["tool_num"]) not in taken:  # a real lesson always wins the short link
             page_qr_upcoming(t)

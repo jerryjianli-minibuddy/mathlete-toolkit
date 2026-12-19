@@ -1192,3 +1192,25 @@ main .cdx :focus-visible { outline-color: var(--navy); }
 .spin-b[aria-pressed="true"] { background: var(--yellow); color: var(--navy); }
 .spin-note { margin: 10px 2px 0; font-weight: 600; color: #e8ecf5; font-size: .98rem; min-height: 3em; }
 .spin :focus-visible { outline-color: var(--yellow); }
+
+/* Dec 19: q/<code>/ pages, opened by each test question's QR code */
+.qp { max-width: 720px; }
+.qp-where { margin-bottom: 10px; }
+.qp-q { display: flex; gap: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.qp-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--yellow); font-weight: 900; display: grid; place-items: center; margin: 0; }
+.qp-text { margin: 4px 0 0; font-size: 1.08rem; line-height: 1.5; }
+.qp-fig { margin: 12px 0 4px; overflow-x: auto; }
+.qp-fig svg, .qp-chp svg { max-width: 100%; height: auto; display: block; }
+.qp-ch { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.qp-ch li { white-space: nowrap; }
+.qp-chp .chp { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; }
+.qp-chp .o { display: flex; align-items: flex-start; gap: 4px; }
+.qp-how { color: var(--muted); margin: 18px 0 10px; }
+.qp-d { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fafbfd; }
+.qp-d summary { cursor: pointer; font-weight: 800; color: var(--navy2); }
+.qp-d p { margin: 8px 0 0; line-height: 1.55; }
+.qp-ans { border-color: var(--yellow); background: #fffbea; }
+.qp-ans p { font-weight: 800; font-size: 1.1rem; }
+.qp-vid { margin: 18px 0 8px; }
+.qp-pn { display: flex; justify-content: space-between; margin: 18px 0 6px; font-weight: 700; }
+.qp-aff { color: var(--muted); font-size: .85rem; }
