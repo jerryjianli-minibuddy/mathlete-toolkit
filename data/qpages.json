@@ -65525,18 +65525,18 @@
 "grade": "Grade 2",
 "of": 20,
 "q": "This square sticker shows four digits. Lia turns it upside down with a half turn, without flipping it over. What 2-digit number is now in the top row, read from left to right?",
-"fig": "<div class=\"fig fx\"><svg viewBox=\"0 0 138 138\" width=\"0.800in\" height=\"0.800in\"><polygon points=\"9.0,69.0 69.0,69.0 69.0,9.0 9.0,9.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"39\" y=\"43.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">4</text><polygon points=\"69.0,69.0 129.0,69.0 129.0,9.0 69.0,9.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"99\" y=\"43.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">9</text><polygon points=\"9.0,129.0 69.0,129.0 69.0,69.0 9.0,69.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"39\" y=\"103.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">2</text><polygon points=\"69.0,129.0 129.0,129.0 129.0,69.0 69.0,69.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"99\" y=\"103.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">6</text></svg></div>",
+"fig": "<div class=\"fig fx\"><svg viewBox=\"0 0 138 138\" width=\"0.800in\" height=\"0.800in\"><polygon points=\"9.0,69.0 69.0,69.0 69.0,9.0 9.0,9.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"39\" y=\"43.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">4</text><polygon points=\"69.0,69.0 129.0,69.0 129.0,9.0 69.0,9.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"99\" y=\"43.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">7</text><polygon points=\"9.0,129.0 69.0,129.0 69.0,69.0 9.0,69.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"39\" y=\"103.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">8</text><polygon points=\"69.0,129.0 129.0,129.0 129.0,69.0 69.0,69.0\" fill=\"#FFFFFF\" stroke=\"#0E1A32\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"99\" y=\"103.9\" text-anchor=\"middle\" font-family=\"Inter\" font-weight=\"700\" font-size=\"14\" fill=\"#0E1A32\">1</text></svg></div>",
 "choices": null,
 "choices_html": "",
-"a": "62",
+"a": "18",
 "value": "",
 "unit": "",
 "hint": "In a half turn, the bottom row goes to the top. Where does each box land?",
 "steps": [
-"The bottom row is 2 then 6.",
+"The bottom row is 8 then 1.",
 "A half turn moves the bottom row to the top. Left and right swap too.",
-"The boxes move, but read each digit the right way up. The 6 box lands left, the 2 box lands right.",
-"The top row now reads 6, 2. The answer is 62."
+"So the 1 box lands on the left and the 8 box on the right. An 8 and a 1 still look the same upside down.",
+"The top row now reads 1, 8. The answer is 18."
 ],
 "lesson": "turn-the-top-row",
 "tool": "Turn the Top Row",
