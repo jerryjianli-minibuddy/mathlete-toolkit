@@ -3660,14 +3660,15 @@ def _qp_svg(fig, px=150):
 
 
 def page_qpage(p, prev, nxt):
+    lab = p.get("label", str(p["n"]))
     """Dec 19 (Jian: "yes"): keymovemath.com/q/<code>/, the page a test question's QR code opens. The question and its
     picture, a first hint, the steps one tap at a time, the answer last, then the key-move video. The PDFs print these
     codes, so a code's address never changes. noindex: the pages are for the people who hold the test."""
     root = "../../"
     path = f"q/{p['code']}/"
     where = f"{p['contest']}-Style {p['test']}"
-    title = f"{where}, Problem {p['n']}: step-by-step solution | {NAME}"
-    body = head(title, f"Hint, steps and answer for problem {p['n']} of the {where}.", path, root, noindex=True)
+    title = f"{where}, Problem {lab}: step-by-step solution | {NAME}"
+    body = head(title, f"Hint, steps and answer for problem {lab} of the {where}.", path, root, noindex=True)
     body += nav(root)
     fig = f'<div class="qp-fig">{_qp_svg(p["fig"])}</div>' if p.get("fig") else ""
     if p.get("choices"):
@@ -3684,11 +3685,11 @@ def page_qpage(p, prev, nxt):
     det += f'<details class="qp-d qp-ans"><summary>Answer</summary><p>{e(ans)}</p></details>'
     lesson = (f'<p class="qp-vid"><a class="btn btn-primary" href="{root}lessons/{p["lesson"]}/">Watch the key move: {e(p["tool"])}</a></p>'
               if p["lesson"] in LIVE_SLUGS else "")
-    pn = "".join([f'<a href="{root}q/{prev}/">&larr; Problem {p["n"] - 1}</a>' if prev else "<span></span>",
-                  f'<a href="{root}q/{nxt}/">Problem {p["n"] + 1} &rarr;</a>' if nxt else "<span></span>"])
+    pn = "".join([f'<a href="{root}q/{prev[0]}/">&larr; Problem {e(prev[1])}</a>' if prev else "<span></span>",
+                  f'<a href="{root}q/{nxt[0]}/">Problem {e(nxt[1])} &rarr;</a>' if nxt else "<span></span>"])
     body += f"""<section class="sec sec-tight"><div class="wrap qp">
- <p class="eyebrow qp-where">{e(where)} &middot; {e(p["grade"])} &middot; Problem {p["n"]} of {p["of"]}</p>
- <div class="qp-q"><p class="qp-num">{p["n"]}</p><div><p class="qp-text">{e(p["q"])}</p>{fig}{ch}</div></div>
+ <p class="eyebrow qp-where">{e(where)} &middot; {e(p["grade"])} &middot; Problem {e(lab)}</p>
+ <div class="qp-q"><p class="qp-num">{e(lab)}</p><div><p class="qp-text">{e(p["q"])}</p>{fig}{ch}</div></div>
  <p class="qp-how">Open one step at a time. As soon as you see the way, close this page and finish it yourself.</p>
  <div class="qp-steps">{det}</div>
  {lesson}
@@ -3861,7 +3862,8 @@ def main():
     for p in qp.values():
         pre = p["code"].rsplit("-", 1)[0]
         prev, nxt = f"{pre}-{p['n'] - 1}", f"{pre}-{p['n'] + 1}"
-        page_qpage(p, prev if prev in qp else None, nxt if nxt in qp else None)
+        page_qpage(p, (prev, qp[prev].get("label", str(p["n"] - 1))) if prev in qp else None,
+                   (nxt, qp[nxt].get("label", str(p["n"] + 1))) if nxt in qp else None)
     for t in load_upcoming():
         if int(t["tool_num"]) not in taken:  # a real lesson always wins the short link
             page_qr_upcoming(t)
