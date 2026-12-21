@@ -811,6 +811,28 @@
    "img_w": 640,
    "img_h": 360,
    "img_alt": "Key Move Math art of three doors: door 1 picked, door 3 opened to show a goat, and the odds 1 in 3 for staying and 2 in 3 for switching"
+  },
+  {
+   "slug": "clock-hands-overlap-22-times",
+   "date": "2026-12-21",
+   "kind": "fact",
+   "tag": "Time",
+   "title": "A clock's hands overlap only 22 times a day, not 24",
+   "desc": "The hour and minute hands meet every 1 hour 5 minutes and about 27 seconds, so a whole day has just 22 meetings. Here is the quick way to see it.",
+   "summary": "The minute hand laps the hour hand 11 times every 12 hours, so 22 times a day.",
+   "formula": "Hands meet every 12/11 hours  ·  24 ÷ 12/11 = 22",
+   "body": [
+    "Ask a friend how many times a day the hour hand and the minute hand sit exactly on top of each other. Most people say 24, once an hour. The real answer is 22.",
+    "Start at 12:00, when the hands meet. One hour later it is 1:00. The minute hand is back at the 12, but the hour hand has moved on to the 1, so the hands have not met yet. The minute hand has to catch up a little more, and it does so at about 1:05.",
+    "Think of it as a race. In 12 hours the minute hand goes around 12 times and the hour hand goes around once. So the minute hand gains 11 laps on the hour hand, and every lap it gains is one meeting.",
+    "11 meetings in 12 hours means one meeting every 12/11 hours, which is 1 hour, 5 minutes and about 27 seconds. Over a whole day that is 2 × 11 = 22 meetings.",
+    "Which hour has no meeting? Between 11:00 and 1:00 the hands meet only once, at 12:00. The meeting that would belong to 11 o'clock is pushed all the way to 12.",
+    "Contest tip: when two things move around a circle at different speeds, count how many laps the faster one gains. That is how many times they meet."
+   ],
+   "img": "clock-hands-overlap-22-times.svg",
+   "img_w": 640,
+   "img_h": 360,
+   "img_alt": "Key Move Math art of a clock with the hands together at 12, next to the words 22 meetings a day and 11 every 12 hours"
   }
  ]
 }
